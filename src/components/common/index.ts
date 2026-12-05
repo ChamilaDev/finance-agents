@@ -1,6 +1,7 @@
 export { AgentChip } from "./AgentChip"
 export { AgentGlyph, type AgentGlyphSize } from "./AgentGlyph"
 export { AgentNote } from "./AgentNote"
+export { AgentStatus } from "./AgentStatus"
 export { AgentSummaryPanel } from "./AgentSummaryPanel"
 export { Eyebrow } from "./Eyebrow"
 export { KpiStrip, type Kpi } from "./KpiStrip"

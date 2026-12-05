@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom"
 
-import { AgentGlyph, LiveDot, Meter, Num, Panel, PanelHeader, textToneClasses } from "@/components/common"
+import { AgentGlyph, AgentStatus, Meter, Num, Panel, PanelHeader, textToneClasses } from "@/components/common"
 import { withAgent } from "@/components/layout/agent-link"
 import { agents, automation } from "@/data/mock-data"
 import { formatNumber } from "@/lib/format"
@@ -31,10 +31,7 @@ export function YourAgents({ className }: { className?: string }) {
                 <p className="truncate font-semibold">
                   {agent.name} <span className="font-normal text-ink-2">· {agent.role}</span>
                 </p>
-                <p className="flex items-center gap-1.5 truncate text-[11.5px] leading-4 text-ink-2">
-                  <LiveDot />
-                  {agent.overviewLine}
-                </p>
+                <AgentStatus agent={agent.id} variant="line" label={agent.overviewLine} />
               </div>
               <Num
                 className={cn(

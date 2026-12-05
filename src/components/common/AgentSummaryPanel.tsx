@@ -3,11 +3,11 @@ import { Link } from "react-router-dom"
 
 import { AgentGlyph } from "./AgentGlyph"
 import { AgentNote } from "./AgentNote"
-import { LiveDot } from "./LiveDot"
+import { AgentStatus } from "./AgentStatus"
 import { Panel } from "./Panel"
 import { agentMeta, type AgentId } from "./agent-meta"
+import { useAgentLink } from "@/components/layout/agent-link"
 import { Button } from "@/components/ui/button"
-import { agents as agentProfiles } from "@/data/mock-data"
 import { cn } from "@/lib/utils"
 
 type AgentSummaryPanelProps = Omit<React.ComponentProps<"section">, "children"> & {
@@ -36,7 +36,7 @@ export function AgentSummaryPanel({
   ...props
 }: AgentSummaryPanelProps) {
   const { name } = agentMeta(agent)
-  const liveStatus = status ?? agentProfiles.find((profile) => profile.id === agent)?.status ?? "Watching"
+  const agentLink = useAgentLink()
 
   return (
     <Panel className={cn("flex flex-col", className)} aria-label={`${name}, agent summary`} {...props}>
@@ -45,14 +45,11 @@ export function AgentSummaryPanel({
           <AgentGlyph agent={agent} size={28} />
           <div className="min-w-0">
             <h3>{name}</h3>
-            <p className="flex items-center gap-1.5 text-[11.5px] leading-4 font-semibold text-emerald-text">
-              <LiveDot />
-              {liveStatus}
-            </p>
+            <AgentStatus agent={agent} label={status} />
           </div>
         </div>
         <Button asChild variant="line" size="sm">
-          <Link to={{ search: `?agent=${agent}` }}>Open agent</Link>
+          <Link to={agentLink(agent)}>Open agent</Link>
         </Button>
       </div>
 

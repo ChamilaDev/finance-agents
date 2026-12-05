@@ -19,6 +19,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { agents, company, user, waitingOnYou } from "@/data/mock-data"
+import { useAgentState } from "@/lib/agent-state"
 import { useTheme } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
@@ -249,6 +250,7 @@ function SidebarLink({ item, collapsed, onNavigate }: { item: NavItem; collapsed
 
 function AgentsRunning({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: () => void }) {
   const { pathname, search } = useLocation()
+  const { paused } = useAgentState()
 
   return (
     <div role="group" aria-label="Agents running" className={cn("flex flex-col gap-px", collapsed && "items-center")}>
@@ -260,12 +262,15 @@ function AgentsRunning({ collapsed, onNavigate }: { collapsed: boolean; onNaviga
           <span aria-hidden="true" className="size-1.5 rounded-full bg-sidebar-live outline-3 outline-sidebar-live-soft" />
         </p>
       )}
-      {agents.map((agent) => (
-        <RailTip key={agent.id} enabled={collapsed} label={`${agent.name} · ${agent.sidebarMetric}`}>
+      {agents.map((agent) => {
+        const isPaused = paused.has(agent.id)
+        const metric = isPaused ? "Paused" : agent.sidebarMetric
+        return (
+        <RailTip key={agent.id} enabled={collapsed} label={`${agent.name} · ${metric}`}>
           <Link
             to={{ pathname, search: withAgent(search, agent.id) }}
             onClick={onNavigate}
-            aria-label={`Open ${agent.name}, ${agent.role}: ${agent.sidebarMetric}`}
+            aria-label={`Open ${agent.name}, ${agent.role}: ${metric}`}
             className={cn(
               "flex items-center gap-2.5 rounded-sm text-[12.5px] text-sidebar-foreground transition-colors",
               collapsed ? "size-8 justify-center" : "px-2.5 py-1.5",
@@ -273,23 +278,24 @@ function AgentsRunning({ collapsed, onNavigate }: { collapsed: boolean; onNaviga
               focusRing
             )}
           >
-            <AgentGlyph agent={agent.id} size={20} />
+            <AgentGlyph agent={agent.id} size={20} className={isPaused ? "opacity-45" : undefined} />
             {collapsed ? null : (
               <>
                 <span>{agent.name}</span>
                 <span
                   className={cn(
                     "num ml-auto text-[11px]",
-                    agent.sidebarTone === "neg" ? "text-sidebar-neg" : "text-sidebar-muted"
+                    agent.sidebarTone === "neg" && !isPaused ? "text-sidebar-neg" : "text-sidebar-muted"
                   )}
                 >
-                  {agent.sidebarMetric}
+                  {metric}
                 </span>
               </>
             )}
           </Link>
         </RailTip>
-      ))}
+        )
+      })}
     </div>
   )
 }
