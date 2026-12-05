@@ -6,6 +6,7 @@ import { AgentPanelHost } from "./AgentPanelHost"
 import { CommandPalette } from "./CommandPalette"
 import { Sidebar } from "./Sidebar"
 import { TesseraMark } from "./TesseraMark"
+import type { ShellContext } from "./shell-context"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet"
 import { useMediaQuery } from "@/lib/use-media-query"
@@ -62,7 +63,7 @@ export function AppShell() {
         </div>
 
         <main id="main" tabIndex={-1} className="min-w-0 flex-1 outline-none">
-          <Outlet />
+          <Outlet context={{ openSearch } satisfies ShellContext} />
         </main>
       </div>
 
