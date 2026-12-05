@@ -46,7 +46,7 @@ export function KpiStrip({ items, className, style, ...props }: KpiStripProps) {
             {kpi.value}
           </p>
           {kpi.deltaText || kpi.hint ? (
-            <p className="mt-1 truncate text-[12.5px] leading-[18px]">
+            <p className="mt-1 text-[12.5px] leading-[18px]">
               {kpi.deltaText ? (
                 <span className={cn("num", kpi.deltaTone ? textToneClasses[kpi.deltaTone] : "text-ink")}>
                   {kpi.deltaText}

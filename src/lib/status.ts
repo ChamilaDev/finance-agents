@@ -19,7 +19,7 @@ export const statusTone: Record<string, Tone> = {
   // expenses
   Flagged: "neg", Review: "warn", "Receipt due": "warn", Rejected: "mute", Coded: "mute", Done: "pos",
   // payments
-  Waiting: "violet", Scheduled: "blue", Held: "neg", Settled: "pos", Matched: "pos", Updated: "mute",
+  Waiting: "violet", Scheduled: "blue", Declined: "mute", Held: "neg", Settled: "pos", Matched: "pos", Updated: "mute",
   // risk
   Blocked: "violet", Cleared: "pos",
   // agents / autonomy

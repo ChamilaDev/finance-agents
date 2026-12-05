@@ -10,6 +10,9 @@ import { useAgentLink } from "@/components/layout/agent-link"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
+/** "38 of 39", "58", "£4,200": figures go in mono; words like "9 min ago" or "Mon 7 Dec" stay in Geist. */
+const isFigure = (value: React.ReactNode) => typeof value === "number" || (typeof value === "string" && /^[£+−-]?[\d,.]+%?( of [\d,.]+)?$/.test(value))
+
 type AgentSummaryPanelProps = Omit<React.ComponentProps<"section">, "children"> & {
   agent: AgentId
   /** Live status next to the dot. Defaults to the agent's status in the mock data. */
@@ -79,9 +82,9 @@ export function AgentSummaryPanel({
           style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}
         >
           {stats.map((stat) => (
-            <div key={stat.label} className="min-w-0 px-5 py-3">
-              <dt className="truncate text-[11.5px] leading-4 text-ink-2">{stat.label}</dt>
-              <dd className="num truncate font-medium text-ink">{stat.value}</dd>
+            <div key={stat.label} className="min-w-0 px-4 py-3 xl:px-5">
+              <dt className="text-[11.5px] leading-4 text-ink-2">{stat.label}</dt>
+              <dd className={cn("font-medium text-ink", isFigure(stat.value) && "num")}>{stat.value}</dd>
             </div>
           ))}
         </dl>

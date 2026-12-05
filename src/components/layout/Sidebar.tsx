@@ -21,6 +21,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { agents, company, user, waitingOnYou } from "@/data/mock-data"
 import { useAgentState } from "@/lib/agent-state"
 import { useTheme } from "@/lib/theme"
+import { useApprovalQueue } from "@/lib/approval-queue"
 import { cn } from "@/lib/utils"
 
 // The sidebar is dark in both themes and uses only the sidebar-* tokens (plus lime for agents).
@@ -205,8 +206,10 @@ function WorkspaceSwitcher({ collapsed }: { collapsed: boolean }) {
 
 function SidebarLink({ item, collapsed, onNavigate }: { item: NavItem; collapsed: boolean; onNavigate?: () => void }) {
   const Icon = item.icon
+  const approvals = useApprovalQueue().rows.length
+  const count = item.liveCount === "approvals" ? approvals || undefined : item.count
   const badge =
-    item.count !== undefined ? (
+    count !== undefined ? (
       <span
         aria-hidden="true"
         className={cn(
@@ -217,7 +220,7 @@ function SidebarLink({ item, collapsed, onNavigate }: { item: NavItem; collapsed
             : "ml-auto px-1.5 py-[3px] text-[11px]"
         )}
       >
-        {item.count}
+        {count}
       </span>
     ) : null
 
@@ -227,7 +230,7 @@ function SidebarLink({ item, collapsed, onNavigate }: { item: NavItem; collapsed
   const isActive = matchPath({ path: item.to, end: item.to === "/" }, pathname) !== null
 
   return (
-    <RailTip enabled={collapsed} label={item.count !== undefined ? `${item.label} · ${item.count}` : item.label}>
+    <RailTip enabled={collapsed} label={count !== undefined ? `${item.label} · ${count}` : item.label}>
       <Link
         to={item.to}
         onClick={onNavigate}
@@ -242,7 +245,7 @@ function SidebarLink({ item, collapsed, onNavigate }: { item: NavItem; collapsed
         <Icon className="size-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
         <span className={collapsed ? "sr-only" : undefined}>{item.label}</span>
         {badge}
-        {item.count !== undefined ? <span className="sr-only">, {item.count} {item.countLabel}</span> : null}
+        {count !== undefined ? <span className="sr-only">, {count} {item.countLabel}</span> : null}
       </Link>
     </RailTip>
   )

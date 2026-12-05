@@ -10,7 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-import { approvalQueue, riskAlerts } from "@/data/mock-data"
+import { riskAlerts } from "@/data/mock-data"
 
 export type NavItem = {
   to: string
@@ -18,6 +18,8 @@ export type NavItem = {
   icon: LucideIcon
   /** Count badge; `alert` renders it in red. `countLabel` is read out after the number. */
   count?: number
+  /** Take the count from a live store instead of `count`. */
+  liveCount?: "approvals"
   countLabel?: string
   alert?: boolean
 }
@@ -42,7 +44,7 @@ export const navGroups: NavGroup[] = [
         to: "/payments",
         label: "Payments",
         icon: Send,
-        count: approvalQueue.length,
+        liveCount: "approvals",
         countLabel: "waiting for approval",
       },
     ],
