@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Expenses — Tessera</title>
+
+<link rel="stylesheet" href="./tessera-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ts {{themeClass}}" style="min-height: 1340px; position: relative; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="expenses" hint-size="232px,1340px"></dc-import>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<main style="width: 100%; max-width: 1360px; margin: 0 auto; padding: 32px 40px 56px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<div><p class="eyebrow">Expenses · run by Milo</p><h1 style="margin-top: 6px">Expenses</h1><p class="mute" style="margin-top: 4px">Card and reimbursed spend, coded and checked against policy and each team’s usual pattern.</p></div>
+<div class="row"><button class="b b-line">Export</button><button class="b b-main">Expense policy</button></div>
+</div>
+<section class="strip" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
+<div><p class="eyebrow">Spend this month</p><p class="big" style="margin-top: 8px">£356K</p><p class="sm" style="margin-top: 4px"><span class="pos num">−3.1%</span> <span class="mute">vs November</span></p></div>
+<div><p class="eyebrow">Needs review</p><p class="big warn" style="margin-top: 8px">6</p><p class="sm mute" style="margin-top: 4px"><span class="num">£9,870</span> in total</p></div>
+<div><p class="eyebrow">Outside policy</p><p class="big" style="margin-top: 8px">4</p><p class="sm mute" style="margin-top: 4px">2 still missing a receipt</p></div>
+<div><p class="eyebrow">Coded automatically</p><p class="big" style="margin-top: 8px">97.2%</p><p class="sm mute" style="margin-top: 4px">768 of 790 expenses</p></div>
+</section>
+<section style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start">
+<div class="box" style="grid-column: span 7">
+<div class="hd"><h2>Where the money went</h2><span class="sm mute">December so far · change vs November</span></div>
+<div style="padding: 16px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 84px; gap: 6px">
+<div style="grid-column: span 3; grid-row: span 3; background: var(--ink); color: var(--bg); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between"><p class="xs" style="font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .7">Payroll</p><div><p class="num" style="font-size: 28px; line-height: 34px; font-weight: 500">£172,400</p><p class="xs" style="opacity: .7">48% of spend · −0.8%</p></div></div>
+<div style="grid-column: span 3; grid-row: span 2; background: var(--accent-soft); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between"><p class="eyebrow" style="color: var(--accent-text)">Raw materials</p><div><p class="num" style="font-size: 22px; line-height: 28px; font-weight: 500">£68,900</p><p class="xs mute">19% · <span class="neg">+14%</span> timber prices</p></div></div>
+<div style="grid-column: span 2; grid-row: span 1; background: var(--sunken); border-radius: 8px; padding: 12px; display: flex; justify-content: space-between; align-items: flex-end"><div><p class="eyebrow">Marketing</p><p class="num" style="font-weight: 500">£38,200</p></div><span class="xs neg num">+27%</span></div>
+<div style="grid-column: span 1; grid-row: span 1; background: var(--sunken); border-radius: 8px; padding: 12px"><p class="eyebrow">Rent</p><p class="num sm" style="font-weight: 500">£25,000</p></div>
+<div style="grid-column: span 2; grid-row: span 1; background: var(--sunken); border-radius: 8px; padding: 12px; display: flex; justify-content: space-between; align-items: flex-end"><div><p class="eyebrow">Freight</p><p class="num" style="font-weight: 500">£21,600</p></div><span class="xs pos num">−9%</span></div>
+<div style="grid-column: span 2; grid-row: span 1; background: var(--sunken); border-radius: 8px; padding: 12px; display: flex; justify-content: space-between; align-items: flex-end"><div><p class="eyebrow">Software</p><p class="num" style="font-weight: 500">£14,300</p></div><span class="xs pos num">−12%</span></div>
+<div style="grid-column: span 2; grid-row: span 1; background: var(--sunken); border-radius: 8px; padding: 12px; display: flex; justify-content: space-between; align-items: flex-end"><div><p class="eyebrow">Travel &amp; other</p><p class="num" style="font-weight: 500">£15,600</p></div><span class="xs pos num">−31%</span></div>
+</div>
+</div>
+<div class="box" style="grid-column: span 5">
+<div class="hd"><div class="row"><span class="glyph" style="width: 28px; height: 28px; font-size: 12px; border-radius: 7px">M</span><div><h3>Milo</h3><p class="xs row" style="gap: 6px; color: var(--accent-text); font-weight: 600"><span class="live"></span>Watching</p></div></div><button class="b b-line b-sm">Open agent</button></div>
+<div style="padding: 16px 20px"><p class="sm" style="padding: 12px 14px; border: 1px dashed var(--line-strong); border-radius: 8px">Marketing is up 27%, almost all from one £9,200 trade-show booking that matches the brief Ana shared. Timber is up 14% on price, not volume. Two people still owe receipts after a reminder on Tuesday.</p></div>
+<div style="padding: 0 20px">
+<div class="row sm" style="justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line)"><span>Flagged a duplicate charge, EXP-5512</span><span class="xs mute">6 min ago</span></div>
+<div class="row sm" style="justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line)"><span>Coded 41 card transactions</span><span class="xs mute">05:00</span></div>
+<div class="row sm" style="justify-content: space-between; padding: 10px 0"><span>Asked two cardholders for receipts</span><span class="xs mute">Tuesday</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); margin-top: 8px">
+<div style="padding: 12px 20px"><p class="xs mute">Reviewed</p><p class="num" style="font-weight: 500">58</p></div><div style="padding: 12px 20px; border-left: 1px solid var(--line)"><p class="xs mute">Flags</p><p class="num" style="font-weight: 500">6</p></div><div style="padding: 12px 20px; border-left: 1px solid var(--line)"><p class="xs mute">Receipts due</p><p class="num" style="font-weight: 500">2</p></div>
+</div>
+</div>
+</section>
+<section class="box">
+<div class="hd" style="border-bottom: 0; padding-bottom: 0"><h2>All expenses</h2><div class="row"><label class="row sm" style="gap: 6px; height: 34px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--ink-3); width: 240px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input aria-label="Search expenses" placeholder="Search merchant or person" style="border: 0; outline: 0; background: transparent; font: 13.5px Geist, sans-serif; color: var(--ink); width: 100%"></label><select class="in" aria-label="Category" style="width: 160px; height: 34px"><option>All categories</option></select><select class="in" aria-label="Team" style="width: 140px; height: 34px"><option>All teams</option></select></div></div>
+<div style="padding: 0 20px"><div class="uline"><span class="on">All<span class="c">58</span></span><span>Needs review<span class="c">6</span></span><span>Approved<span class="c">49</span></span><span>Rejected<span class="c">3</span></span></div></div>
+<div class="scroll"><table class="tb">
+<thead><tr><th>Merchant</th><th>Cardholder</th><th>Category</th><th>Date</th><th>Status</th><th>Milo’s note</th><th class="r">Amount</th></tr></thead>
+<tbody>
+<tr><td><b>Pixelworks Ads</b> <span class="xs mute num">EXP-5512</span></td><td>Ana Lopes <span class="xs mute">Marketing</span></td><td class="mute">Marketing</td><td class="mute">3 Dec</td><td><span class="tag t-neg">Flagged</span></td><td class="sm">Same amount charged twice, 4 min apart</td><td class="r num">£2,940</td></tr>
+<tr><td><b>Design Week London</b> <span class="xs mute num">EXP-5509</span></td><td>Ana Lopes <span class="xs mute">Marketing</span></td><td class="mute">Marketing</td><td class="mute">2 Dec</td><td><span class="tag t-warn">Review</span></td><td class="sm">Above £5,000 card limit; matches campaign brief</td><td class="r num">£9,200</td></tr>
+<tr><td><b>Great Western Rail</b> <span class="xs mute num">EXP-5504</span></td><td>Tom Achebe <span class="xs mute">Operations</span></td><td class="mute">Travel</td><td class="mute">1 Dec</td><td><span class="tag t-warn">Receipt due</span></td><td class="sm">Reminder sent Tuesday</td><td class="r num">£186</td></tr>
+<tr><td><b>Cloudhaven</b> <span class="xs mute num">EXP-5498</span></td><td>Sam Whitlock <span class="xs mute">Digital</span></td><td class="mute">Software</td><td class="mute">1 Dec</td><td><span class="tag t-pos">Approved</span></td><td class="sm">Annual plan, matches last year</td><td class="r num">£2,140</td></tr>
+<tr><td><b>Ferro Hardware</b> <span class="xs mute num">EXP-5490</span></td><td>Josh Carter <span class="xs mute">Workshop</span></td><td class="mute">Raw materials</td><td class="mute">30 Nov</td><td><span class="tag t-pos">Approved</span></td><td class="sm">Within the workshop’s usual range</td><td class="r num">£1,320</td></tr>
+<tr><td><b>The Ivy Market Grill</b> <span class="xs mute num">EXP-5486</span></td><td>Priya Raman <span class="xs mute">Finance</span></td><td class="mute">Entertainment</td><td class="mute">28 Nov</td><td><span class="tag t-mute">Rejected</span></td><td class="sm">Personal card used by mistake, refunded</td><td class="r num">£214</td></tr>
+</tbody></table></div>
+</section>
+</main>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1340}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

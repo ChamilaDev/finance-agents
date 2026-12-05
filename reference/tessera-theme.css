@@ -1,0 +1,66 @@
+/* Tessera theme — warm paper + ink, emerald for money-in, lime for agents. Hairlines, no shadows, tighter corners.
+   Light by default; .dark switches every token. Deliberately unlike Driftwatch: top navigation, outlined statuses, Geist type. */
+.ts{--bg:#f6f5f1;--surface:#ffffff;--sunken:#efeee8;--line:#e3e1d9;--line-strong:#cfccc1;--ink:#16181b;--ink-2:#5f636a;--ink-3:#6b6f76;
+--accent:#0b6e5a;--accent-soft:#e3f2ec;--accent-text:#0a6352;--lime:#d6f45e;--lime-ink:#1d2405;--btn:#16181b;--btn-text:#ffffff;--btn-hover:#2b2e33;
+--pos:#0a6352;--neg:#b42318;--warn:#9a5b00;--violet:#5b3fc4;--blue:#1f5fc4;
+--s-pos:#0a6352;--s-pos-bg:#eaf5f0;--s-neg:#b42318;--s-neg-bg:#fdeeec;--s-warn:#8f5400;--s-warn-bg:#fdf3e2;--s-violet:#5b3fc4;--s-violet-bg:#f0edfb;--s-blue:#1f5fc4;--s-blue-bg:#eaf1fc;--s-mute:#5f636a;--s-mute-bg:#f1f0eb;
+--bar-in:#0b6e5a;--bar-out:#c9c6bb;--bar-fc:#9fd9c7;--scrim:rgba(22,24,27,.38);
+font-family:Geist,Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01"}
+.ts.dark{--bg:#0c0e11;--surface:#14171b;--sunken:#101215;--line:#24282e;--line-strong:#343941;--ink:#eceef0;--ink-2:#a0a6ae;--ink-3:#8b919a;
+--accent:#3dd9a9;--accent-soft:#11342b;--accent-text:#5ee3b9;--lime:#d6f45e;--lime-ink:#1d2405;--btn:#d6f45e;--btn-text:#1d2405;--btn-hover:#c4e64a;
+--pos:#5ee3b9;--neg:#ff8b7d;--warn:#f5b955;--violet:#b4a2ff;--blue:#86b2ff;
+--s-pos:#5ee3b9;--s-pos-bg:rgba(61,217,169,.08);--s-neg:#ff8b7d;--s-neg-bg:rgba(255,139,125,.08);--s-warn:#f5b955;--s-warn-bg:rgba(245,185,85,.08);--s-violet:#b4a2ff;--s-violet-bg:rgba(180,162,255,.09);--s-blue:#86b2ff;--s-blue-bg:rgba(134,178,255,.08);--s-mute:#a0a6ae;--s-mute-bg:rgba(160,166,174,.08);
+--bar-in:#3dd9a9;--bar-out:#3a3f47;--bar-fc:#1f5c4c;--scrim:rgba(0,0,0,.6)}
+.ts *{box-sizing:border-box}
+.ts h1,.ts h2,.ts h3{margin:0;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.ts h1{font-size:30px;line-height:38px}.ts h2{font-size:18px;line-height:26px}.ts h3{font-size:15px;line-height:22px}
+.ts p{margin:0}.ts a{color:var(--accent-text);text-decoration:none}.ts a:hover{text-decoration:underline}
+.ts .mute{color:var(--ink-2)}.ts .sm{font-size:12.5px;line-height:18px}.ts .xs{font-size:11.5px;line-height:16px}
+.ts .num{font-family:"Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ts .eyebrow{font-size:11px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.ts .big{font-family:"Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:30px;line-height:36px;font-weight:500;letter-spacing:-.03em}
+.ts .pos{color:var(--pos)}.ts .neg{color:var(--neg)}.ts .warn{color:var(--warn)}
+.ts .box{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.ts .sunk{background:var(--sunken);border-radius:8px}
+.ts .strip{display:grid;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ts .strip>*{padding:16px 20px;border-left:1px solid var(--line)}.ts .strip>*:first-child{border-left:0}
+.ts .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.ts .b{font:500 13.5px/20px Geist,sans-serif;height:34px;padding:0 14px;border-radius:6px;border:1px solid transparent;display:inline-flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap;text-decoration:none!important}
+.ts .b-main{background:var(--btn);color:var(--btn-text)}.ts .b-main:hover{background:var(--btn-hover)}
+.ts .b-line{background:transparent;color:var(--ink);border-color:var(--line-strong)}.ts .b-line:hover{background:var(--sunken)}
+.ts .b-text{background:transparent;color:var(--ink-2);padding:0 8px}.ts .b-text:hover{color:var(--ink);background:var(--sunken)}
+.ts .b-sm{height:28px;padding:0 10px;font-size:12.5px}
+.ts .ib{width:34px;height:34px;border-radius:6px;border:1px solid transparent;background:transparent;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.ts .ib:hover{background:var(--sunken);color:var(--ink)}
+.ts .tag{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:5px;border:1px solid currentColor;font-size:11.5px;font-weight:500;white-space:nowrap;line-height:1}
+.ts .tag::before{content:"";width:5px;height:5px;border-radius:1px;background:currentColor;flex:none}
+.ts .t-pos{color:var(--s-pos);background:var(--s-pos-bg);border-color:color-mix(in srgb,var(--s-pos) 35%,transparent)}
+.ts .t-neg{color:var(--s-neg);background:var(--s-neg-bg);border-color:color-mix(in srgb,var(--s-neg) 35%,transparent)}
+.ts .t-warn{color:var(--s-warn);background:var(--s-warn-bg);border-color:color-mix(in srgb,var(--s-warn) 35%,transparent)}
+.ts .t-violet{color:var(--s-violet);background:var(--s-violet-bg);border-color:color-mix(in srgb,var(--s-violet) 35%,transparent)}
+.ts .t-blue{color:var(--s-blue);background:var(--s-blue-bg);border-color:color-mix(in srgb,var(--s-blue) 35%,transparent)}
+.ts .t-mute{color:var(--s-mute);background:var(--s-mute-bg);border-color:color-mix(in srgb,var(--s-mute) 30%,transparent)}
+.ts .agent{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px 0 3px;border-radius:11px;background:var(--lime);color:var(--lime-ink);font-size:11.5px;font-weight:600;white-space:nowrap}
+.ts .agent i{width:16px;height:16px;border-radius:50%;background:var(--lime-ink);color:var(--lime);font:700 9px/16px Geist,sans-serif;font-style:normal;text-align:center}
+.ts .glyph{width:34px;height:34px;border-radius:8px;background:var(--lime);color:var(--lime-ink);display:inline-flex;align-items:center;justify-content:center;font:700 13px Geist,sans-serif;flex:none}
+.ts .live{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);display:inline-block;flex:none}
+.ts .in{font:400 14px/20px Geist,sans-serif;height:36px;padding:0 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink);width:100%}
+.ts .in::placeholder{color:var(--ink-3)}
+.ts label.lb{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.ts .uline{display:flex;gap:20px;border-bottom:1px solid var(--line)}
+.ts .uline span,.ts .uline a{padding:10px 0;font-size:13.5px;font-weight:500;color:var(--ink-2);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;text-decoration:none}
+.ts .uline .on{color:var(--ink);border-color:var(--ink)}
+.ts .uline .c{font-family:"Geist Mono",monospace;font-size:11.5px;color:var(--ink-3);margin-left:4px}
+.ts .pills{display:inline-flex;border:1px solid var(--line-strong);border-radius:6px;overflow:hidden}.ts .pills span{padding:5px 11px;font-size:12.5px;font-weight:500;color:var(--ink-2);border-left:1px solid var(--line-strong)}.ts .pills span:first-child{border-left:0}
+.ts .pills span.on{background:var(--ink);color:var(--bg)}
+.ts table.tb{border-collapse:collapse;width:100%;font-size:13.5px}
+.ts table.tb th{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:10px 20px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ts table.tb td{padding:0 20px;height:46px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ts table.tb tr:last-child td{border-bottom:0}.ts table.tb tr:hover td{background:var(--sunken)}
+.ts table.tb .r{text-align:right}
+.ts .meter{height:4px;background:var(--sunken);border-radius:2px;overflow:hidden}.ts .meter>span{display:block;height:100%;background:var(--ink)}
+.ts .sw{width:32px;height:18px;border-radius:9px;background:var(--line-strong);position:relative;display:inline-block;flex:none}.ts .sw::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:2px;left:2px}
+.ts .sw.on{background:var(--accent)}.ts .sw.on::after{left:16px}
+.ts .row{display:flex;align-items:center;gap:12px}
+.ts .hr{height:1px;background:var(--line)}
+.ts .scroll{overflow-x:auto}
+.ts svg{flex:none}

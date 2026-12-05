@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ledger — Tessera</title>
+
+<link rel="stylesheet" href="./tessera-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ts {{themeClass}}" style="min-height: 1080px; position: relative; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="ledger" hint-size="232px,1080px"></dc-import>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<main style="width: 100%; max-width: 1360px; margin: 0 auto; padding: 32px 40px 56px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<div><p class="eyebrow">Ledger</p><h1 style="margin-top: 6px">Ledger</h1><p class="mute" style="margin-top: 4px">Every payment, expense and invoice in one place, with the agent that handled each one.</p></div>
+<div class="row"><div class="pills"><span class="on">30 days</span><span>Quarter</span><span>Year</span></div><button class="b b-line">Export CSV</button></div>
+</div>
+<section class="strip" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
+<div><p class="eyebrow">Transactions</p><p class="big" style="margin-top: 8px">2,306</p><p class="sm mute" style="margin-top: 4px">4 Nov – 3 Dec</p></div>
+<div><p class="eyebrow">Money in</p><p class="big pos" style="margin-top: 8px">£612K</p><p class="sm" style="margin-top: 4px"><span class="pos num">+7.4%</span> <span class="mute">vs prior 30 days</span></p></div>
+<div><p class="eyebrow">Money out</p><p class="big" style="margin-top: 8px">£438K</p><p class="sm" style="margin-top: 4px"><span class="pos num">−3.1%</span> <span class="mute">vs prior 30 days</span></p></div>
+<div><p class="eyebrow">Net</p><p class="big pos" style="margin-top: 8px">+£174K</p><p class="sm" style="margin-top: 4px"><span class="pos num">+9.8%</span> <span class="mute">vs prior 30 days</span></p></div>
+</section>
+<section class="box">
+<div class="hd" style="border-bottom: 0; padding-bottom: 0"><h2>All transactions</h2><div class="row"><label class="row sm" style="gap: 6px; height: 34px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--ink-3); width: 260px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input aria-label="Search transactions" placeholder="Search name, number or amount" style="border: 0; outline: 0; background: transparent; font: 13.5px Geist, sans-serif; color: var(--ink); width: 100%"></label><select class="in" aria-label="Status" style="width: 140px; height: 34px"><option>All statuses</option></select><select class="in" aria-label="Agent" style="width: 130px; height: 34px"><option>All agents</option></select></div></div>
+<div style="padding: 0 20px"><div class="uline"><span class="on">All<span class="c">2,306</span></span><span>Payments<span class="c">231</span></span><span>Expenses<span class="c">1,694</span></span><span>Invoices<span class="c">381</span></span></div></div>
+<div class="scroll"><table class="tb">
+<thead><tr><th>Counterparty</th><th>Kind</th><th>Category</th><th>Handled by</th><th>Status</th><th class="r">Amount</th><th class="r">Date</th></tr></thead>
+<tbody>
+<tr><td><b>Harbourline Hotels</b> <span class="xs mute num">TX-40219</span></td><td>Invoice paid</td><td class="mute">Contract sales</td><td><span class="agent"><i>I</i>Iris</span></td><td><span class="tag t-pos">Settled</span></td><td class="r num pos">+£46,200</td><td class="r mute">4 Dec</td></tr>
+<tr><td><b>Oakline Timber</b> <span class="xs mute num">TX-40216</span></td><td>Supplier payment</td><td class="mute">Raw materials</td><td><span class="agent"><i>O</i>Otto</span></td><td><span class="tag t-pos">Paid</span></td><td class="r num ">−£14,860</td><td class="r mute">4 Dec</td></tr>
+<tr><td><b>Cloudhaven</b> <span class="xs mute num">TX-40211</span></td><td>Card</td><td class="mute">Software</td><td><span class="agent"><i>M</i>Milo</span></td><td><span class="tag t-mute">Coded</span></td><td class="r num ">−£2,140</td><td class="r mute">3 Dec</td></tr>
+<tr><td><b>Mossgrove Textiles</b> <span class="xs mute num">TX-40207</span></td><td>Supplier payment</td><td class="mute">Fabrics</td><td><span class="agent"><i>V</i>Vera</span></td><td><span class="tag t-neg">Held</span></td><td class="r num ">−£21,400</td><td class="r mute">3 Dec</td></tr>
+<tr><td><b>Saltmarsh Retail</b> <span class="xs mute num">TX-40203</span></td><td>Invoice</td><td class="mute">Retail sales</td><td><span class="agent"><i>I</i>Iris</span></td><td><span class="tag t-warn">Overdue</span></td><td class="r num pos">+£41,780</td><td class="r mute">3 Dec</td></tr>
+<tr><td><b>Pennant Payroll</b> <span class="xs mute num">TX-40198</span></td><td>Direct Debit</td><td class="mute">Payroll services</td><td><span class="agent"><i>O</i>Otto</span></td><td><span class="tag t-blue">Scheduled</span></td><td class="r num ">−£2,980</td><td class="r mute">2 Dec</td></tr>
+<tr><td><b>Pixelworks Ads</b> <span class="xs mute num">TX-40194</span></td><td>Card</td><td class="mute">Marketing</td><td><span class="agent"><i>V</i>Vera</span></td><td><span class="tag t-neg">Flagged</span></td><td class="r num ">−£2,940</td><td class="r mute">2 Dec</td></tr>
+<tr><td><b>Fenwick Living</b> <span class="xs mute num">TX-40190</span></td><td>Invoice paid</td><td class="mute">Contract sales</td><td><span class="agent"><i>I</i>Iris</span></td><td><span class="tag t-pos">Settled</span></td><td class="r num pos">+£18,300</td><td class="r mute">2 Dec</td></tr>
+<tr><td><b>Tallis Leasing</b> <span class="xs mute num">TX-40186</span></td><td>Supplier payment</td><td class="mute">Facilities</td><td><span class="agent"><i>O</i>Otto</span></td><td><span class="tag t-violet">Waiting</span></td><td class="r num ">−£12,500</td><td class="r mute">1 Dec</td></tr>
+<tr><td><b>Brightwire Freight</b> <span class="xs mute num">TX-40181</span></td><td>Supplier payment</td><td class="mute">Freight</td><td><span class="agent"><i>O</i>Otto</span></td><td><span class="tag t-pos">Paid</span></td><td class="r num ">−£6,120</td><td class="r mute">1 Dec</td></tr></tbody></table></div>
+<div class="row" style="justify-content: space-between; padding: 14px 20px; border-top: 1px solid var(--line)"><span class="sm mute">Showing 1–10 of 2,306</span><div class="row" style="gap: 6px"><button class="b b-line b-sm">Previous</button><button class="b b-line b-sm">Next</button></div></div>
+</section>
+</main>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Risk — Tessera</title>
+
+<link rel="stylesheet" href="./tessera-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ts {{themeClass}}" style="min-height: 1440px; position: relative; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="risk" hint-size="232px,1440px"></dc-import>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<main style="width: 100%; max-width: 1360px; margin: 0 auto; padding: 32px 40px 56px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<div><p class="eyebrow">Risk · run by Vera</p><h1 style="margin-top: 6px">Risk</h1><p class="mute" style="margin-top: 4px">Every outgoing payment gets a risk score. Vera holds anything that looks wrong and leaves the decision to you.</p></div>
+<div class="row"><button class="b b-line">Export</button><button class="b b-main">Protection rules</button></div>
+</div>
+<section class="strip" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
+<div><p class="eyebrow">Open alerts</p><p class="big neg" style="margin-top: 8px">2</p><p class="sm mute" style="margin-top: 4px">highest score 89</p></div>
+<div><p class="eyebrow">Payments scored</p><p class="big" style="margin-top: 8px">99.1%</p><p class="sm mute" style="margin-top: 4px">2,285 of 2,306</p></div>
+<div><p class="eyebrow">Blocked · 30 days</p><p class="big" style="margin-top: 8px">£31,960</p><p class="sm mute" style="margin-top: 4px">4 payments</p></div>
+<div><p class="eyebrow">Time to review</p><p class="big" style="margin-top: 8px">14 min</p><p class="sm" style="margin-top: 4px"><span class="pos num">−5 min</span> <span class="mute">vs last 30 days</span></p></div>
+</section>
+<section style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start">
+<div style="grid-column: span 8; display: flex; flex-direction: column; gap: 16px">
+<article class="box" style="display: flex; gap: 20px; padding: 20px; border-color: color-mix(in srgb, var(--neg) 40%, var(--line))">
+<div style="width: 88px; flex: none; text-align: center"><div style="width: 88px; height: 88px; border-radius: 10px; border: 2px solid var(--neg); display: flex; flex-direction: column; align-items: center; justify-content: center"><span class="num neg" style="font-size: 32px; line-height: 36px; font-weight: 600">89</span><span class="xs mute">of 100</span></div><p class="xs mute" style="margin-top: 6px">Risk score</p></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="row" style="justify-content: space-between; align-items: flex-start"><div><h2>Possible supplier impersonation</h2><p class="sm mute">PAY-6118 · Mossgrove Textiles · caught 3 Dec, 06:12</p></div><span class="num" style="font-size: 18px; font-weight: 600">£21,400</span></div>
+<ul class="sm" style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px">
+<li>Bank account changed 2 days ago, by email, not through the supplier portal</li>
+<li>Amount is 3.8× this supplier’s 90-day average</li>
+<li>The request came from a look-alike domain: mossgrove-textile.co (missing “s”)</li>
+</ul>
+<div class="row" style="margin-top: 4px"><button class="b b-main b-sm">Keep it held</button><button class="b b-line b-sm">Call supplier on file number</button><button class="b b-text b-sm">Release anyway</button></div>
+</div>
+</article>
+<article class="box" style="display: flex; gap: 20px; padding: 20px">
+<div style="width: 88px; flex: none; text-align: center"><div style="width: 88px; height: 88px; border-radius: 10px; border: 2px solid var(--warn); display: flex; flex-direction: column; align-items: center; justify-content: center"><span class="num warn" style="font-size: 32px; line-height: 36px; font-weight: 600">72</span><span class="xs mute">of 100</span></div><p class="xs mute" style="margin-top: 6px">Risk score</p></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="row" style="justify-content: space-between; align-items: flex-start"><div><h2>Duplicate card charge</h2><p class="sm mute">EXP-5512 · Pixelworks Ads · caught 3 Dec, 16:40</p></div><span class="num" style="font-size: 18px; font-weight: 600">£2,940</span></div>
+<ul class="sm" style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px">
+<li>Two charges for the same amount, 4 minutes apart</li>
+<li>First time this card has been used with this merchant</li>
+</ul>
+<div class="row" style="margin-top: 4px"><button class="b b-main b-sm">Dispute second charge</button><button class="b b-text b-sm">Mark as fine</button></div>
+</div>
+</article>
+</div>
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 24px">
+<div class="box">
+<div class="hd"><div class="row"><span class="glyph" style="width: 28px; height: 28px; font-size: 12px; border-radius: 7px">V</span><div><h3>Vera</h3><p class="xs row" style="gap: 6px; color: var(--accent-text); font-weight: 600"><span class="live"></span>Watching</p></div></div><button class="b b-line b-sm">Open agent</button></div>
+<div style="padding: 16px 20px"><p class="sm">I’m holding the Mossgrove payment. The new bank details came by email from a domain one letter off the real one. Please confirm by phone on the number we already have before releasing anything.</p></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line)">
+<div style="padding: 12px 20px"><p class="xs mute">Scored today</p><p class="num" style="font-weight: 500">74</p></div><div style="padding: 12px 20px; border-left: 1px solid var(--line)"><p class="xs mute">Held</p><p class="num" style="font-weight: 500">2</p></div><div style="padding: 12px 20px; border-left: 1px solid var(--line)"><p class="xs mute">Cleared</p><p class="num" style="font-weight: 500">5</p></div>
+</div>
+</div>
+<div class="box" style="padding: 16px 20px">
+<div class="row" style="justify-content: space-between; margin-bottom: 12px"><h3>Signals seen</h3><span class="xs mute">30 days</span></div>
+<div style="display: flex; flex-direction: column; gap: 12px" class="sm">
+<div><div class="row" style="justify-content: space-between"><span>New counterparty</span><span class="num">14</span></div><div class="meter" style="margin-top: 5px"><span style="width: 100%"></span></div></div>
+<div><div class="row" style="justify-content: space-between"><span>Unusual amount</span><span class="num">9</span></div><div class="meter" style="margin-top: 5px"><span style="width: 64%"></span></div></div>
+<div><div class="row" style="justify-content: space-between"><span>Duplicate charge</span><span class="num">6</span></div><div class="meter" style="margin-top: 5px"><span style="width: 43%"></span></div></div>
+<div><div class="row" style="justify-content: space-between"><span>Bank details changed</span><span class="num">4</span></div><div class="meter" style="margin-top: 5px"><span style="width: 29%; background: var(--neg)"></span></div></div>
+<div><div class="row" style="justify-content: space-between"><span>Out-of-hours request</span><span class="num">3</span></div><div class="meter" style="margin-top: 5px"><span style="width: 21%"></span></div></div>
+</div>
+</div>
+</div>
+</section>
+<section style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start">
+<div class="box" style="grid-column: span 5">
+<div class="hd"><h2>Protection rules</h2><span class="sm mute">4 of 5 on</span></div>
+<div style="padding: 0 20px">
+<div class="row" style="justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line)"><div><p class="sm" style="font-weight: 500">Hold payments after a bank change in the last 7 days</p><p class="xs mute">Caught 4 in November</p></div><span class="sw on" role="switch" aria-checked="true" aria-label="Hold payments after a bank change"></span></div>
+<div class="row" style="justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line)"><div><p class="sm" style="font-weight: 500">Hold payments over 3× a supplier’s 90-day average</p><p class="xs mute">Caught 7, 6 released after review</p></div><span class="sw on" role="switch" aria-checked="true" aria-label="Hold unusually large payments"></span></div>
+<div class="row" style="justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line)"><div><p class="sm" style="font-weight: 500">Flag duplicate charges within 10 minutes</p><p class="xs mute">Caught 6 card charges</p></div><span class="sw on" role="switch" aria-checked="true" aria-label="Flag duplicate charges"></span></div>
+<div class="row" style="justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line)"><div><p class="sm" style="font-weight: 500">Flag requests outside 07:00–20:00</p><p class="xs mute">Raises the score; doesn’t hold on its own</p></div><span class="sw on" role="switch" aria-checked="true" aria-label="Flag out-of-hours requests"></span></div>
+<div class="row" style="justify-content: space-between; padding: 12px 0"><div><p class="sm" style="font-weight: 500">Block suppliers without a verified VAT number</p><p class="xs mute">Off: these are held for review instead</p></div><span class="sw" role="switch" aria-checked="false" aria-label="Block suppliers without a VAT number"></span></div>
+</div>
+</div>
+<div class="box" style="grid-column: span 7">
+<div class="hd" style="border-bottom: 0; padding-bottom: 0"><h2>Risk events</h2></div>
+<div style="padding: 0 20px"><div class="uline"><span class="on">All<span class="c">8</span></span><span>Open<span class="c">2</span></span><span>Blocked<span class="c">3</span></span><span>Cleared<span class="c">3</span></span></div></div>
+<div class="scroll"><table class="tb">
+<thead><tr><th>Event</th><th>Counterparty</th><th>Score</th><th>Status</th><th class="r">Amount</th></tr></thead>
+<tbody>
+<tr><td><b>Supplier impersonation</b> <span class="xs mute num">RSK-0418</span></td><td>Mossgrove Textiles</td><td><span class="row" style="gap: 8px"><span class="meter" style="width: 40px"><span style="width: 89%; background: var(--neg)"></span></span><span class="num sm">89</span></span></td><td><span class="tag t-neg">Open</span></td><td class="r num">£21,400</td></tr>
+<tr><td><b>Duplicate charge</b> <span class="xs mute num">RSK-0417</span></td><td>Pixelworks Ads</td><td><span class="row" style="gap: 8px"><span class="meter" style="width: 40px"><span style="width: 72%; background: var(--warn)"></span></span><span class="num sm">72</span></span></td><td><span class="tag t-neg">Open</span></td><td class="r num">£2,940</td></tr>
+<tr><td><b>Card used abroad</b> <span class="xs mute num">RSK-0412</span></td><td>Unknown merchant, Tallinn</td><td><span class="row" style="gap: 8px"><span class="meter" style="width: 40px"><span style="width: 93%; background: var(--neg)"></span></span><span class="num sm">93</span></span></td><td><span class="tag t-violet">Blocked</span></td><td class="r num">£1,680</td></tr>
+<tr><td><b>New supplier</b> <span class="xs mute num">RSK-0409</span></td><td>Kestle Signage</td><td><span class="row" style="gap: 8px"><span class="meter" style="width: 40px"><span style="width: 61%; background: var(--warn)"></span></span><span class="num sm">61</span></span></td><td><span class="tag t-pos">Cleared</span></td><td class="r num">£1,560</td></tr>
+</tbody></table></div>
+</div>
+</section>
+</main>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1440}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

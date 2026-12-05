@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cash — Tessera</title>
+
+<link rel="stylesheet" href="./tessera-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ts {{themeClass}}" style="min-height: 1400px; position: relative; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="cash" hint-size="232px,1400px"></dc-import>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<main style="width: 100%; max-width: 1360px; margin: 0 auto; padding: 32px 40px 56px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<div><p class="eyebrow">Cash · run by Nova</p><h1 style="margin-top: 6px">Cash</h1><p class="mute" style="margin-top: 4px">Where cash stands, where it’s heading and what will move it. Forecast refreshed every 30 minutes.</p></div>
+<div class="row"><button class="b b-line">Export</button><button class="b b-main">Set cash floor</button></div>
+</div>
+<section class="strip" style="grid-template-columns: repeat(5, minmax(0, 1fr))">
+<div><p class="eyebrow">Cash on hand</p><p class="big" style="margin-top: 8px">£3.18M</p><p class="sm" style="margin-top: 4px"><span class="pos num">+5.2%</span> <span class="mute">vs 30 days ago</span></p></div>
+<div><p class="eyebrow">Net cash flow</p><p class="big pos" style="margin-top: 8px">+£174K</p><p class="sm mute" style="margin-top: 4px">last 30 days</p></div>
+<div><p class="eyebrow">Forecast · 31 Jan</p><p class="big" style="margin-top: 8px">£3.06M</p><p class="sm mute" style="margin-top: 4px">expected case</p></div>
+<div><p class="eyebrow">Cash floor</p><p class="big" style="margin-top: 8px">£2.60M</p><p class="sm mute" style="margin-top: 4px"><span class="num">£580K</span> headroom today</p></div>
+<div><p class="eyebrow">Days above floor</p><p class="big" style="margin-top: 8px">56</p><p class="sm warn" style="margin-top: 4px">tightest on 30 Dec</p></div>
+</section>
+<section style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start">
+<div class="box" style="grid-column: span 8">
+<div class="hd"><div><h2>Cash movement</h2><p class="sm mute">Daily in and out, with the 7-day forecast</p></div><div class="pills"><span class="on">30D</span><span>90D</span><span>6M</span><span>1Y</span></div></div>
+<div style="padding: 16px 20px 20px">
+<div class="row sm" style="gap: 20px; margin-bottom: 12px"><span class="row" style="gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--bar-in)"></span>In <b class="num">£612K</b></span><span class="row" style="gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--bar-out)"></span>Out <b class="num">£438K</b></span><span class="row" style="gap: 6px"><span style="width: 14px; height: 2px; background: var(--ink)"></span>Net <b class="num pos">+£174K</b></span></div>
+<svg viewBox="0 0 900 240" style="width: 100%; height: auto; display: block" role="img" aria-label="Daily cash in and out for the last 30 days, with a 7-day forecast. Net cash flow is positive overall."><rect x="733.2972972972973" y="0" width="166.7027027027027" height="216" fill="var(--sunken)"/><text x="741.2972972972973" y="14" font-size="10" fill="var(--ink-3)" font-family="Geist Mono">FORECAST</text><line x1="40" x2="900" y1="40" y2="40" stroke="var(--line)" stroke-dasharray="2 4"/><text x="0" y="43" font-size="10" fill="var(--ink-3)" font-family="Geist Mono">£90K</text><line x1="40" x2="900" y1="85" y2="85" stroke="var(--line)" stroke-dasharray="2 4"/><text x="0" y="88" font-size="10" fill="var(--ink-3)" font-family="Geist Mono">£45K</text><line x1="40" x2="900" y1="130" y2="130" stroke="var(--line)" stroke-dasharray="0"/><text x="0" y="133" font-size="10" fill="var(--ink-3)" font-family="Geist Mono">0</text><line x1="40" x2="900" y1="175" y2="175" stroke="var(--line)" stroke-dasharray="2 4"/><text x="0" y="178" font-size="10" fill="var(--ink-3)" font-family="Geist Mono">−£45K</text><line x1="40" x2="900" y1="220" y2="220" stroke="var(--line)" stroke-dasharray="2 4"/><text x="0" y="223" font-size="10" fill="var(--ink-3)" font-family="Geist Mono">−£90K</text><rect x="42.0" y="84" width="14" height="46" rx="2" fill="var(--bar-in)"/><rect x="42.0" y="131" width="14" height="12" rx="2" fill="var(--bar-out)"/><rect x="65.2" y="77" width="14" height="53" rx="2" fill="var(--bar-in)"/><rect x="65.2" y="131" width="14" height="45" rx="2" fill="var(--bar-out)"/><rect x="88.5" y="83" width="14" height="47" rx="2" fill="var(--bar-in)"/><rect x="88.5" y="131" width="14" height="16" rx="2" fill="var(--bar-out)"/><rect x="111.7" y="84" width="14" height="46" rx="2" fill="var(--bar-in)"/><rect x="111.7" y="131" width="14" height="15" rx="2" fill="var(--bar-out)"/><rect x="135.0" y="80" width="14" height="50" rx="2" fill="var(--bar-in)"/><rect x="135.0" y="131" width="14" height="14" rx="2" fill="var(--bar-out)"/><rect x="158.2" y="75" width="14" height="55" rx="2" fill="var(--bar-in)"/><rect x="158.2" y="131" width="14" height="24" rx="2" fill="var(--bar-out)"/><rect x="181.5" y="100" width="14" height="30" rx="2" fill="var(--bar-in)"/><rect x="181.5" y="131" width="14" height="27" rx="2" fill="var(--bar-out)"/><rect x="204.7" y="101" width="14" height="29" rx="2" fill="var(--bar-in)"/><rect x="204.7" y="131" width="14" height="13" rx="2" fill="var(--bar-out)"/><rect x="227.9" y="80" width="14" height="50" rx="2" fill="var(--bar-in)"/><rect x="227.9" y="131" width="14" height="41" rx="2" fill="var(--bar-out)"/><rect x="251.2" y="42" width="14" height="88" rx="2" fill="var(--bar-in)"/><rect x="251.2" y="131" width="14" height="32" rx="2" fill="var(--bar-out)"/><rect x="274.4" y="72" width="14" height="58" rx="2" fill="var(--bar-in)"/><rect x="274.4" y="131" width="14" height="40" rx="2" fill="var(--bar-out)"/><rect x="297.7" y="73" width="14" height="57" rx="2" fill="var(--bar-in)"/><rect x="297.7" y="131" width="14" height="24" rx="2" fill="var(--bar-out)"/><rect x="320.9" y="101" width="14" height="29" rx="2" fill="var(--bar-in)"/><rect x="320.9" y="131" width="14" height="45" rx="2" fill="var(--bar-out)"/><rect x="344.2" y="106" width="14" height="24" rx="2" fill="var(--bar-in)"/><rect x="344.2" y="131" width="14" height="70" rx="2" fill="var(--bar-out)"/><rect x="367.4" y="84" width="14" height="46" rx="2" fill="var(--bar-in)"/><rect x="367.4" y="131" width="14" height="30" rx="2" fill="var(--bar-out)"/><rect x="390.6" y="93" width="14" height="37" rx="2" fill="var(--bar-in)"/><rect x="390.6" y="131" width="14" height="43" rx="2" fill="var(--bar-out)"/><rect x="413.9" y="103" width="14" height="27" rx="2" fill="var(--bar-in)"/><rect x="413.9" y="131" width="14" height="12" rx="2" fill="var(--bar-out)"/><rect x="437.1" y="107" width="14" height="23" rx="2" fill="var(--bar-in)"/><rect x="437.1" y="131" width="14" height="17" rx="2" fill="var(--bar-out)"/><rect x="460.4" y="78" width="14" height="52" rx="2" fill="var(--bar-in)"/><rect x="460.4" y="131" width="14" height="41" rx="2" fill="var(--bar-out)"/><rect x="483.6" y="68" width="14" height="62" rx="2" fill="var(--bar-in)"/><rect x="483.6" y="131" width="14" height="29" rx="2" fill="var(--bar-out)"/><rect x="506.9" y="72" width="14" height="58" rx="2" fill="var(--bar-in)"/><rect x="506.9" y="131" width="14" height="38" rx="2" fill="var(--bar-out)"/><rect x="530.1" y="110" width="14" height="20" rx="2" fill="var(--bar-in)"/><rect x="530.1" y="131" width="14" height="47" rx="2" fill="var(--bar-out)"/><rect x="553.4" y="74" width="14" height="56" rx="2" fill="var(--bar-in)"/><rect x="553.4" y="131" width="14" height="82" rx="2" fill="var(--bar-out)"/><rect x="576.6" y="87" width="14" height="43" rx="2" fill="var(--bar-in)"/><rect x="576.6" y="131" width="14" height="28" rx="2" fill="var(--bar-out)"/><rect x="599.8" y="84" width="14" height="46" rx="2" fill="var(--bar-in)"/><rect x="599.8" y="131" width="14" height="32" rx="2" fill="var(--bar-out)"/><rect x="623.1" y="71" width="14" height="59" rx="2" fill="var(--bar-in)"/><rect x="623.1" y="131" width="14" height="26" rx="2" fill="var(--bar-out)"/><rect x="646.3" y="73" width="14" height="57" rx="2" fill="var(--bar-in)"/><rect x="646.3" y="131" width="14" height="44" rx="2" fill="var(--bar-out)"/><rect x="669.6" y="71" width="14" height="59" rx="2" fill="var(--bar-in)"/><rect x="669.6" y="131" width="14" height="30" rx="2" fill="var(--bar-out)"/><rect x="692.8" y="102" width="14" height="28" rx="2" fill="var(--bar-in)"/><rect x="692.8" y="131" width="14" height="13" rx="2" fill="var(--bar-out)"/><rect x="716.1" y="73" width="14" height="57" rx="2" fill="var(--bar-in)"/><rect x="716.1" y="131" width="14" height="16" rx="2" fill="var(--bar-out)"/><rect x="739.3" y="90" width="14" height="40" rx="2" fill="var(--bar-fc)"/><rect x="739.3" y="131" width="14" height="30" rx="2" fill="var(--line-strong)"/><rect x="762.5" y="86" width="14" height="44" rx="2" fill="var(--bar-fc)"/><rect x="762.5" y="131" width="14" height="34" rx="2" fill="var(--line-strong)"/><rect x="785.8" y="92" width="14" height="38" rx="2" fill="var(--bar-fc)"/><rect x="785.8" y="131" width="14" height="52" rx="2" fill="var(--line-strong)"/><rect x="809.0" y="84" width="14" height="46" rx="2" fill="var(--bar-fc)"/><rect x="809.0" y="131" width="14" height="28" rx="2" fill="var(--line-strong)"/><rect x="832.3" y="89" width="14" height="41" rx="2" fill="var(--bar-fc)"/><rect x="832.3" y="131" width="14" height="31" rx="2" fill="var(--line-strong)"/><rect x="855.5" y="87" width="14" height="43" rx="2" fill="var(--bar-fc)"/><rect x="855.5" y="131" width="14" height="36" rx="2" fill="var(--line-strong)"/><rect x="878.8" y="91" width="14" height="39" rx="2" fill="var(--bar-fc)"/><rect x="878.8" y="131" width="14" height="30" rx="2" fill="var(--line-strong)"/><polyline points="49.0,99.4 72.2,122.8 95.5,102.1 118.7,102.1 142.0,97.6 165.2,102.1 188.5,127.3 211.7,115.6 234.9,121.9 258.2,79.6 281.4,113.8 304.7,100.3 327.9,144.4 351.2,171.4 374.4,115.6 397.6,135.4 420.9,116.5 444.1,124.6 467.4,120.1 490.6,100.3 513.9,112.0 537.1,154.3 560.4,153.4 583.6,116.5 606.8,117.4 630.1,100.3 653.3,118.3 676.6,103.9 699.8,116.5 723.1,93.1 746.3,121.0 769.5,121.0 792.8,142.6 816.0,113.8 839.3,121.0 862.5,123.7 885.8,121.9" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="42.0" y="234" font-size="10" fill="var(--ink-3)" font-family="Geist Mono">4 Nov</text><text x="204.7" y="234" font-size="10" fill="var(--ink-3)" font-family="Geist Mono">11 Nov</text><text x="367.4" y="234" font-size="10" fill="var(--ink-3)" font-family="Geist Mono">18 Nov</text><text x="530.1" y="234" font-size="10" fill="var(--ink-3)" font-family="Geist Mono">25 Nov</text><text x="716.1" y="234" font-size="10" fill="var(--ink-3)" font-family="Geist Mono">3 Dec</text><text x="878.8" y="234" font-size="10" fill="var(--ink-3)" font-family="Geist Mono">10 Dec</text></svg></div>
+</div>
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 24px">
+<div class="box">
+<div class="hd"><div class="row"><span class="glyph" style="width: 28px; height: 28px; font-size: 12px; border-radius: 7px">N</span><div><h3>Nova</h3><p class="xs row" style="gap: 6px; color: var(--accent-text); font-weight: 600"><span class="live"></span>Forecasting</p></div></div><button class="b b-line b-sm">Open agent</button></div>
+<div style="padding: 16px 20px"><p class="sm">The forecast rose £31K after Harbourline confirmed 9 Dec for INV-2207. In the expected case cash never touches the £2.6M floor. Only the slow-payer case dips under it, for four days around 30 Dec, after payroll and the VAT payment.</p></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line)">
+<div style="padding: 12px 20px"><p class="xs mute">Last run</p><p class="sm" style="font-weight: 500">9 min ago</p></div><div style="padding: 12px 20px; border-left: 1px solid var(--line)"><p class="xs mute">Next run</p><p class="sm" style="font-weight: 500">in 21 min</p></div><div style="padding: 12px 20px; border-left: 1px solid var(--line)"><p class="xs mute">Accounts</p><p class="sm" style="font-weight: 500">4 of 4</p></div>
+</div>
+</div>
+<div class="box">
+<div class="hd"><h3>Bank accounts</h3><span class="num sm mute">£3,180,000</span></div>
+<div style="padding: 4px 20px 12px">
+<div style="padding: 10px 0; border-bottom: 1px solid var(--line)"><div class="row sm" style="justify-content: space-between"><span><b>Operating</b> <span class="xs mute">Thamesbank ·· 2210</span></span><span class="num">£1,846,500</span></div><div class="meter" style="margin-top: 6px"><span style="width: 58%"></span></div></div>
+<div style="padding: 10px 0; border-bottom: 1px solid var(--line)"><div class="row sm" style="justify-content: space-between"><span><b>Reserve</b> <span class="xs mute">Kingsway Treasury ·· 0947</span></span><span class="num">£800,000</span></div><div class="meter" style="margin-top: 6px"><span style="width: 25%"></span></div></div>
+<div style="padding: 10px 0; border-bottom: 1px solid var(--line)"><div class="row sm" style="justify-content: space-between"><span><b>Payroll</b> <span class="xs mute">Thamesbank ·· 5531</span></span><span class="num">£402,300</span></div><div class="meter" style="margin-top: 6px"><span style="width: 13%"></span></div></div>
+<div style="padding: 10px 0"><div class="row sm" style="justify-content: space-between"><span><b>Card float</b> <span class="xs mute">Payments wallet</span></span><span class="num">£131,200</span></div><div class="meter" style="margin-top: 6px"><span style="width: 4%"></span></div></div>
+</div>
+</div>
+</div>
+</section>
+<section style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start">
+<div class="box" style="grid-column: span 7">
+<div class="hd"><h2>Scenarios</h2><span class="sm mute">against the £2.6M floor</span></div>
+<table class="tb">
+<thead><tr><th>Scenario</th><th class="r">31 Dec</th><th class="r">31 Jan</th><th class="r">28 Feb</th><th>Lowest point</th></tr></thead>
+<tbody>
+<tr><td style="padding-top: 10px; padding-bottom: 10px; white-space: normal"><b>Expected</b><br><span class="xs mute">Customers keep paying at today’s pace</span></td><td class="r num">£2.94M</td><td class="r num">£3.06M</td><td class="r num">£3.21M</td><td><span class="tag t-pos">£2.81M · 30 Dec</span></td></tr>
+<tr><td style="padding-top: 10px; padding-bottom: 10px; white-space: normal"><b>Slow payers</b><br><span class="xs mute">Overdue £212K slips another month</span></td><td class="r num">£2.71M</td><td class="r num">£2.79M</td><td class="r num">£2.95M</td><td><span class="tag t-warn">£2.54M · 30 Dec</span></td></tr>
+<tr><td style="padding-top: 10px; padding-bottom: 10px; white-space: normal"><b>Strong December</b><br><span class="xs mute">Harbourline and Saltmarsh pay early</span></td><td class="r num">£3.08M</td><td class="r num">£3.24M</td><td class="r num">£3.39M</td><td><span class="tag t-pos">£2.97M · 30 Dec</span></td></tr>
+</tbody></table>
+<div class="row" style="justify-content: space-between; padding: 14px 20px; border-top: 1px solid var(--line)"><p class="sm mute">Only “Slow payers” crosses the floor. Collecting INV-2152 from Saltmarsh Retail removes the dip.</p><a href="Invoices.dc.html" class="b b-line b-sm">Overdue invoices</a></div>
+</div>
+<div class="box" style="grid-column: span 5">
+<div class="hd"><h2>Coming up</h2><span class="sm mute">next 30 days</span></div>
+<div style="padding: 0 20px">
+<div style="display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line)"><span class="num xs mute">7 Dec</span><div><p class="sm" style="font-weight: 500">Supplier payment run</p><p class="xs mute">11 suppliers · 2 need approval</p></div><span class="num sm">−£38,240</span></div>
+<div style="display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line)"><span class="num xs mute">9 Dec</span><div><p class="sm" style="font-weight: 500">Harbourline Hotels · INV-2207</p><p class="xs mute">Promised by their finance team</p></div><span class="num sm pos">+£64,300</span></div>
+<div style="display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line)"><span class="num xs mute">25 Dec</span><div><p class="sm" style="font-weight: 500">December rent</p><p class="xs mute">Tallis Leasing</p></div><span class="num sm">−£25,000</span></div>
+<div style="display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line)"><span class="num xs mute">28 Dec</span><div><p class="sm" style="font-weight: 500">Payroll</p><p class="xs mute">72 employees</p></div><span class="num sm">−£172,400</span></div>
+<div style="display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line)"><span class="num xs mute">30 Dec</span><div><p class="sm" style="font-weight: 500">VAT payment</p><p class="xs mute">HMRC, quarter to November</p></div><span class="num sm">−£118,600</span></div>
+<div style="display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; padding: 10px 0"><span class="num xs mute">2 Jan</span><div><p class="sm" style="font-weight: 500">Fenwick Living · INV-2219</p><p class="xs mute">Usually pays 2 days early</p></div><span class="num sm pos">+£22,900</span></div>
+</div>
+</div>
+</section>
+</main>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

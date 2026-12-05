@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overview — agent panel — Tessera</title>
+
+<link rel="stylesheet" href="./tessera-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ts {{themeClass}}" style="min-height: 1080px; position: relative; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="overview" hint-size="232px,1080px"></dc-import>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<main style="width: 100%; max-width: 1360px; margin: 0 auto; padding: 32px 40px 56px; display: flex; flex-direction: column; gap: 24px" aria-hidden="true">
+<div><p class="eyebrow">Friday 4 December · Marlowe &amp; Finch Ltd</p><h1 style="margin-top: 6px">Good morning, Priya</h1></div>
+<section class="strip" style="grid-template-columns: repeat(5, minmax(0, 1fr))">
+<div><p class="eyebrow">Cash on hand</p><p class="big" style="margin-top: 8px">£3.18M</p></div><div><p class="eyebrow">Owed to us</p><p class="big" style="margin-top: 8px">£968K</p></div><div><p class="eyebrow">We owe</p><p class="big" style="margin-top: 8px">£412K</p></div><div><p class="eyebrow">Spend this month</p><p class="big" style="margin-top: 8px">£356K</p></div><div><p class="eyebrow">Net cash flow</p><p class="big pos" style="margin-top: 8px">+£174K</p></div>
+</section>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px"><div class="box" style="grid-column: span 8; height: 420px"></div><div class="box" style="grid-column: span 4; height: 420px"></div></div>
+<div class="box" style="height: 260px"></div>
+</main>
+
+<div style="position: absolute; inset: 0; background: var(--scrim); display: flex; justify-content: flex-end">
+<aside role="dialog" aria-label="Iris, receivables agent" style="width: 480px; max-width: 100%; background: var(--surface); border-left: 1px solid var(--line); display: flex; flex-direction: column">
+<div style="padding: 24px; border-bottom: 1px solid var(--line); display: flex; gap: 14px; align-items: flex-start">
+<span class="glyph" style="width: 48px; height: 48px; border-radius: 12px; font-size: 20px">I</span>
+<div style="flex: 1"><h2>Iris</h2><p class="sm mute">Receivables agent · since March 2025</p><p class="xs row" style="gap: 6px; margin-top: 6px; color: var(--accent-text); font-weight: 600"><span class="live"></span>Watching</p></div>
+<button class="ib" aria-label="Close"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 24px">
+<p>Matches incoming invoices to purchase orders, catches duplicates, and chases customers who pay late, in your tone, on your schedule.</p>
+<div><div class="row sm" style="justify-content: space-between"><span class="eyebrow">Coverage</span><b class="num">99.4%</b></div><div class="meter" style="margin-top: 8px"><span style="width: 99.4%; background: var(--accent)"></span></div><p class="xs mute" style="margin-top: 6px">7 invoices last month needed a person, all with missing POs.</p></div>
+<dl class="sunk" style="margin: 0; padding: 4px 16px; display: grid; grid-template-columns: auto 1fr">
+<dt class="sm mute" style="padding: 10px 0; border-bottom: 1px solid var(--line)">Watching</dt><dd class="sm num" style="margin: 0; padding: 10px 0; border-bottom: 1px solid var(--line); text-align: right">1,140 invoices</dd>
+<dt class="sm mute" style="padding: 10px 0; border-bottom: 1px solid var(--line)">Actions today</dt><dd class="sm num" style="margin: 0; padding: 10px 0; border-bottom: 1px solid var(--line); text-align: right">4</dd>
+<dt class="sm mute" style="padding: 10px 0; border-bottom: 1px solid var(--line)">Last run</dt><dd class="sm" style="margin: 0; padding: 10px 0; border-bottom: 1px solid var(--line); text-align: right">3 min ago</dd>
+<dt class="sm mute" style="padding: 10px 0">Reads from</dt><dd class="sm" style="margin: 0; padding: 10px 0; text-align: right">Sales ledger, accounts inbox, purchase orders</dd>
+</dl>
+<div>
+<p class="eyebrow" style="margin-bottom: 10px">What Iris can do without asking</p>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div class="row" style="justify-content: space-between"><span class="sm">Match invoices to purchase orders</span><span class="sw on" role="switch" aria-checked="true" aria-label="Match invoices to purchase orders"></span></div>
+<div class="row" style="justify-content: space-between"><span class="sm">Send payment reminders to customers</span><span class="sw on" role="switch" aria-checked="true" aria-label="Send payment reminders"></span></div>
+<div class="row" style="justify-content: space-between"><span class="sm">Hold invoices that look like duplicates</span><span class="sw on" role="switch" aria-checked="true" aria-label="Hold duplicates"></span></div>
+<div class="row" style="justify-content: space-between"><span class="sm">Write off balances under £50</span><span class="sw" role="switch" aria-checked="false" aria-label="Write off small balances"></span></div>
+</div>
+</div>
+<div>
+<p class="eyebrow" style="margin-bottom: 6px">Recent</p>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line)"><div><p class="sm" style="font-weight: 500">Matched INV-88214 to PO-3310</p><p class="xs mute">Oakline Timber · £14,860 · three-way match passed</p></div><span class="xs mute">05:48</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line)"><div><p class="sm" style="font-weight: 500">Sent second reminder for INV-2139</p><p class="xs mute">Clerkenwell Lofts · £18,950 · 38 days late</p></div><span class="xs mute">Yesterday</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0"><div><p class="sm" style="font-weight: 500">Held INV-88197 as a duplicate</p><p class="xs mute">Brightwire Freight · £3,420 · same as INV-88160</p></div><span class="xs mute">Yesterday</span></div>
+</div>
+</div>
+<div style="padding: 16px 24px; border-top: 1px solid var(--line); display: flex; gap: 8px; align-items: center">
+<button class="b b-line">Pause Iris</button><a href="Agents.dc.html" class="b b-text">Full activity log</a>
+<span class="xs mute" style="margin-left: auto">Pausing sends work to your team.</span>
+</div>
+</aside>
+</div>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in — Tessera</title>
+
+<link rel="stylesheet" href="./tessera-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ts {{themeClass}}" style="min-height: 900px; position: relative">
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; background: var(--bg)">
+<section style="flex: 1 1 520px; padding: 40px 56px; display: flex; flex-direction: column">
+<div class="row" style="gap: 10px">
+<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="0" y="0" width="12" height="12" rx="3" fill="currentColor"/><rect x="14" y="0" width="12" height="12" rx="3" fill="#d6f45e"/><rect x="0" y="14" width="12" height="12" rx="3" fill="currentColor" opacity=".35"/><rect x="14" y="14" width="12" height="12" rx="3" fill="currentColor"/></svg>
+<span style="font-size: 17px; font-weight: 600; letter-spacing: -.02em">Tessera</span>
+</div>
+<div style="flex: 1; display: flex; align-items: center">
+<div style="width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 18px">
+<div><p class="eyebrow">Finance operations</p><h1 style="margin-top: 8px">Sign in to Tessera</h1><p class="mute" style="margin-top: 6px">Your agents have been busy. Here’s what they left for you.</p></div>
+<div><label class="lb" for="em">Work email</label><input id="em" class="in" type="email" placeholder="you@company.com"></div>
+<div><div class="row" style="justify-content: space-between"><label class="lb" for="pw">Password</label><a href="Login.dc.html" class="xs">Forgot password?</a></div><input id="pw" class="in" type="password" placeholder="Password"></div>
+<label class="row sm" style="gap: 8px"><input type="checkbox" checked> Stay signed in for 30 days</label>
+<button class="b b-main" style="height: 40px; justify-content: center">Sign in</button>
+<button class="b b-line" style="height: 40px; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Use single sign-on</button>
+<div class="hr"></div>
+<div class="box" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div class="row" style="justify-content: space-between"><p style="font-weight: 600">Explore the demo</p><span class="tag t-pos">No sign-up</span></div>
+<p class="sm mute">Open the Marlowe &amp; Finch workspace as Priya Raman, Head of Finance, with all five agents running on sample data.</p>
+<a href="Main.dc.html" class="b b-main" style="justify-content: center">Open demo workspace →</a>
+</div>
+<p class="xs mute">New here? <a href="Login.dc.html">Create a workspace</a></p>
+</div>
+</div>
+<p class="xs mute">© 2026 Tessera · Privacy · Terms · <span class="row" style="display: inline-flex; gap: 6px"><span class="live"></span>All systems normal</span></p>
+</section>
+
+<section style="flex: 1 1 560px; background: #16181b; color: #eceef0; padding: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, auto); gap: 12px; align-content: center">
+<div style="grid-column: span 2; padding: 8px 4px 16px">
+<p style="font-size: 34px; line-height: 42px; font-weight: 600; letter-spacing: -.03em; margin: 0; max-width: 520px">Every invoice, payment and receipt, handled piece by piece.</p>
+<p style="margin-top: 12px; color: #a0a6ae; max-width: 480px">Five agents watch your books around the clock and bring you only the decisions that need a person.</p>
+</div>
+<div style="background: #1f2226; border: 1px solid #2c3036; border-radius: 10px; padding: 16px"><p class="row xs" style="gap: 8px"><span class="glyph" style="width: 22px; height: 22px; border-radius: 6px; font-size: 10px">I</span><b style="color: #eceef0">Iris</b><span style="color: #a0a6ae">· Receivables</span></p><p class="sm" style="margin-top: 10px">Matched 38 invoices to purchase orders overnight.</p></div>
+<div style="background: #1f2226; border: 1px solid #2c3036; border-radius: 10px; padding: 16px"><p class="row xs" style="gap: 8px"><span class="glyph" style="width: 22px; height: 22px; border-radius: 6px; font-size: 10px">V</span><b style="color: #eceef0">Vera</b><span style="color: #a0a6ae">· Risk</span></p><p class="sm" style="margin-top: 10px">Held a <span class="num">£21,400</span> payment after a supplier changed bank details.</p></div>
+<div style="background: #d6f45e; color: #1d2405; border-radius: 10px; padding: 16px; grid-column: span 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px"><div><p class="xs" style="font-weight: 600; letter-spacing: .08em; text-transform: uppercase">Handled without a person</p><p class="num" style="font-size: 44px; line-height: 52px; font-weight: 500; letter-spacing: -.03em; margin-top: 6px">93.8%</p></div><p class="sm" style="max-width: 220px; text-align: right">2,163 of 2,306 finance tasks last month</p></div>
+<div style="background: #1f2226; border: 1px solid #2c3036; border-radius: 10px; padding: 16px"><p class="row xs" style="gap: 8px"><span class="glyph" style="width: 22px; height: 22px; border-radius: 6px; font-size: 10px">N</span><b style="color: #eceef0">Nova</b><span style="color: #a0a6ae">· Cash</span></p><p class="sm" style="margin-top: 10px">Forecast refreshed. Cash stays above the floor through January.</p></div>
+<div style="background: #1f2226; border: 1px solid #2c3036; border-radius: 10px; padding: 16px"><p class="row xs" style="gap: 8px"><span class="glyph" style="width: 22px; height: 22px; border-radius: 6px; font-size: 10px">O</span><b style="color: #eceef0">Otto</b><span style="color: #a0a6ae">· Payables</span></p><p class="sm" style="margin-top: 10px">Queued Monday’s run: 11 suppliers, <span class="num">£38,240</span>.</p></div>
+</section>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

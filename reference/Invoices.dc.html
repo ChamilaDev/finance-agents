@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invoices — Tessera</title>
+
+<link rel="stylesheet" href="./tessera-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ts {{themeClass}}" style="min-height: 1540px; position: relative; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="invoices" hint-size="232px,1540px"></dc-import>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<main style="width: 100%; max-width: 1360px; margin: 0 auto; padding: 32px 40px 56px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<div><p class="eyebrow">Invoices · run by Iris</p><h1 style="margin-top: 6px">Invoices</h1><p class="mute" style="margin-top: 4px">What customers owe you and what you owe suppliers, matched and chased automatically.</p></div>
+<div class="row"><button class="b b-line">Export</button><button class="b b-main">New invoice</button></div>
+</div>
+<section class="strip" style="grid-template-columns: repeat(5, minmax(0, 1fr))">
+<div><p class="eyebrow">Owed to us</p><p class="big" style="margin-top: 8px">£968K</p><p class="sm mute" style="margin-top: 4px">42 open invoices</p></div>
+<div><p class="eyebrow">Overdue</p><p class="big warn" style="margin-top: 8px">£212K</p><p class="sm mute" style="margin-top: 4px">oldest 52 days</p></div>
+<div><p class="eyebrow">We owe</p><p class="big" style="margin-top: 8px">£412K</p><p class="sm mute" style="margin-top: 4px">34 bills</p></div>
+<div><p class="eyebrow">Due this week</p><p class="big" style="margin-top: 8px">£88K</p><p class="sm mute" style="margin-top: 4px">11 bills by 11 Dec</p></div>
+<div><p class="eyebrow">Days to collect</p><p class="big" style="margin-top: 8px">31</p><p class="sm" style="margin-top: 4px"><span class="pos num">−4 days</span> <span class="mute">vs last quarter</span></p></div>
+</section>
+<section style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start">
+<div class="box" style="grid-column: span 7">
+<div class="hd"><h2>How late are customers?</h2><span class="num sm mute">£968K owed</span></div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; height: 36px; border-radius: 6px; overflow: hidden; gap: 2px" role="img" aria-label="£756K not yet due, £119K 1 to 30 days late, £74K 31 to 60 days late, £19K over 60 days late">
+<span style="flex: 756; background: var(--accent)"></span><span style="flex: 119; background: var(--warn)"></span><span style="flex: 74; background: var(--neg); opacity: .75"></span><span style="flex: 19; background: var(--neg)"></span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div><p class="row xs mute" style="gap: 6px"><span style="width: 8px; height: 8px; border-radius: 2px; background: var(--accent)"></span>Not due yet</p><p class="num" style="font-weight: 500; margin-top: 4px">£756,400</p><p class="xs mute">78.1%</p></div>
+<div><p class="row xs mute" style="gap: 6px"><span style="width: 8px; height: 8px; border-radius: 2px; background: var(--warn)"></span>1–30 days late</p><p class="num" style="font-weight: 500; margin-top: 4px">£118,620</p><p class="xs mute">12.3%</p></div>
+<div><p class="row xs mute" style="gap: 6px"><span style="width: 8px; height: 8px; border-radius: 2px; background: var(--neg); opacity: .75"></span>31–60 days late</p><p class="num" style="font-weight: 500; margin-top: 4px">£74,030</p><p class="xs mute">7.6%</p></div>
+<div><p class="row xs mute" style="gap: 6px"><span style="width: 8px; height: 8px; border-radius: 2px; background: var(--neg)"></span>Over 60 days</p><p class="num" style="font-weight: 500; margin-top: 4px">£18,950</p><p class="xs mute">2.0%</p></div>
+</div>
+<div class="hr"></div>
+<p class="eyebrow">Largest overdue</p>
+<div style="display: flex; flex-direction: column">
+<div class="row" style="justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line)"><span><b>Saltmarsh Retail</b> <span class="xs mute">INV-2152 · 30 days late</span></span><span class="num">£41,780</span></div>
+<div class="row" style="justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line)"><span><b>Arden Hospitality</b> <span class="xs mute">INV-2161 · 22 days late</span></span><span class="num">£37,200</span></div>
+<div class="row" style="justify-content: space-between; padding: 8px 0"><span><b>Wren Office Group</b> <span class="xs mute">INV-2170 · 17 days late</span></span><span class="num">£29,640</span></div>
+</div>
+</div>
+</div>
+<div class="box" style="grid-column: span 5">
+<div class="hd"><div class="row"><span class="glyph" style="width: 28px; height: 28px; font-size: 12px; border-radius: 7px">I</span><div><h3>Iris</h3><p class="xs row" style="gap: 6px; color: var(--accent-text); font-weight: 600"><span class="live"></span>Watching</p></div></div><a href="AgentPanel.dc.html" class="b b-line b-sm">Open agent</a></div>
+<div style="padding: 16px 20px"><p class="sm" style="padding: 12px 14px; border: 1px dashed var(--line-strong); border-radius: 8px">Matched 38 of 39 new supplier invoices to their purchase orders. One from Brightwire Freight is a duplicate of INV-88160, so I held it. Harbourline Hotels promised to pay INV-2207 on 9 Dec, which clears about a third of what’s overdue.</p></div>
+<div style="padding: 0 20px">
+<div class="row sm" style="justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line)"><span>Held INV-88197 as a duplicate</span><span class="xs mute">2 min ago</span></div>
+<div class="row sm" style="justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line)"><span>Sent a reminder for INV-2139</span><span class="xs mute">38 min ago</span></div>
+<div class="row sm" style="justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line)"><span>Matched INV-88214 to PO-3310</span><span class="xs mute">1 h ago</span></div>
+<div class="row sm" style="justify-content: space-between; padding: 10px 0"><span>Applied a £58,000 payment from Harbourline</span><span class="xs mute">3 h ago</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); margin-top: 8px">
+<div style="padding: 12px 20px"><p class="xs mute">Matched</p><p class="num" style="font-weight: 500">38 of 39</p></div><div style="padding: 12px 20px; border-left: 1px solid var(--line)"><p class="xs mute">Held</p><p class="num" style="font-weight: 500">1</p></div><div style="padding: 12px 20px; border-left: 1px solid var(--line)"><p class="xs mute">Reminders</p><p class="num" style="font-weight: 500">3</p></div>
+</div>
+</div>
+</section>
+<section class="box">
+<div class="hd" style="border-bottom: 0; padding-bottom: 0"><h2>All invoices</h2><div class="row"><label class="row sm" style="gap: 6px; height: 34px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--ink-3); width: 260px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input aria-label="Search invoices" placeholder="Search customer, supplier or number" style="border: 0; outline: 0; background: transparent; font: 13.5px Geist, sans-serif; color: var(--ink); width: 100%"></label><select class="in" aria-label="Invoice direction" style="width: 190px; height: 34px"><option>Money in and out</option></select></div></div>
+<div style="padding: 0 20px"><div class="uline"><span class="on">All<span class="c">76</span></span><span>Open<span class="c">29</span></span><span>Overdue<span class="c">13</span></span><span>On hold<span class="c">1</span></span><span>Paid<span class="c">33</span></span></div></div>
+<div class="scroll"><table class="tb">
+<thead><tr><th>Customer / supplier</th><th>Direction</th><th>Reference</th><th>Issued</th><th>Due</th><th>Status</th><th class="r">Amount</th></tr></thead>
+<tbody>
+<tr><td><b>Clerkenwell Lofts</b> <span class="xs mute num">INV-2139</span></td><td class="mute">Receivable</td><td class="num sm">CTR-0118</td><td class="mute">22 Oct</td><td>27 Oct <span class="xs warn">38 days late</span></td><td><span class="tag t-warn">Overdue</span></td><td class="r num">£18,950</td></tr>
+<tr><td><b>Harbourline Hotels</b> <span class="xs mute num">INV-2207</span></td><td class="mute">Receivable</td><td class="num sm">CTR-0124</td><td class="mute">9 Nov</td><td>9 Dec</td><td><span class="tag t-blue">Open</span></td><td class="r num">£64,300</td></tr>
+<tr><td><b>Saltmarsh Retail</b> <span class="xs mute num">INV-2152</span></td><td class="mute">Receivable</td><td class="num sm">CTR-0109</td><td class="mute">20 Oct</td><td>4 Nov <span class="xs warn">30 days late</span></td><td><span class="tag t-warn">Overdue</span></td><td class="r num">£41,780</td></tr>
+<tr><td><b>Arden Hospitality</b> <span class="xs mute num">INV-2161</span></td><td class="mute">Receivable</td><td class="num sm">CTR-0121</td><td class="mute">28 Oct</td><td>12 Nov <span class="xs warn">22 days late</span></td><td><span class="tag t-warn">Overdue</span></td><td class="r num">£37,200</td></tr>
+<tr><td><b>Wren Office Group</b> <span class="xs mute num">INV-2170</span></td><td class="mute">Receivable</td><td class="num sm">CTR-0130</td><td class="mute">2 Nov</td><td>17 Nov <span class="xs warn">17 days late</span></td><td><span class="tag t-warn">Overdue</span></td><td class="r num">£29,640</td></tr>
+<tr><td><b>Kiln Studios</b> <span class="xs mute num">INV-2214</span></td><td class="mute">Receivable</td><td class="num sm">CTR-0133</td><td class="mute">16 Nov</td><td>16 Dec</td><td><span class="tag t-blue">Open</span></td><td class="r num">£12,480</td></tr>
+<tr><td><b>Fenwick Living</b> <span class="xs mute num">INV-2219</span></td><td class="mute">Receivable</td><td class="num sm">CTR-0127</td><td class="mute">20 Nov</td><td>20 Dec</td><td><span class="tag t-blue">Open</span></td><td class="r num">£22,900</td></tr>
+<tr><td><b>Juniper &amp; Co Interiors</b> <span class="xs mute num">INV-2221</span></td><td class="mute">Receivable</td><td class="num sm">CTR-0140</td><td class="mute">1 Dec</td><td>31 Dec</td><td><span class="tag t-mute">Draft</span></td><td class="r num">£9,600</td></tr>
+<tr><td><b>Harbourline Hotels</b> <span class="xs mute num">INV-2188</span></td><td class="mute">Receivable</td><td class="num sm">CTR-0124</td><td class="mute">12 Oct</td><td>11 Nov</td><td><span class="tag t-pos">Paid</span></td><td class="r num">£58,000</td></tr>
+<tr><td><b>Oakline Timber</b> <span class="xs mute num">INV-88214</span></td><td class="mute">Payable</td><td class="num sm">PO-3310</td><td class="mute">28 Nov</td><td>12 Dec</td><td><span class="tag t-pos">Approved</span></td><td class="r num">£14,860</td></tr>
+<tr><td><b>Brightwire Freight</b> <span class="xs mute num">INV-88197</span></td><td class="mute">Payable</td><td class="num sm">PO-3302</td><td class="mute">26 Nov</td><td>10 Dec</td><td><span class="tag t-violet">On hold</span></td><td class="r num">£3,420</td></tr>
+</tbody></table></div>
+</section>
+</main>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1540}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

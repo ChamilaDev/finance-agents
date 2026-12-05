@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payments — Tessera</title>
+
+<link rel="stylesheet" href="./tessera-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ts {{themeClass}}" style="min-height: 1360px; position: relative; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="payments" hint-size="232px,1360px"></dc-import>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<main style="width: 100%; max-width: 1360px; margin: 0 auto; padding: 32px 40px 56px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<div><p class="eyebrow">Payments · run by Otto</p><h1 style="margin-top: 6px">Payments</h1><p class="mute" style="margin-top: 4px">Supplier payments prepared by Otto. Anything your policy allows goes out on its own; the rest waits here.</p></div>
+<div class="row"><button class="b b-line">Export</button><button class="b b-main">New payment</button></div>
+</div>
+<section class="strip" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
+<div><p class="eyebrow">Waiting for approval</p><p class="big" style="margin-top: 8px">£65,160</p><p class="sm warn" style="margin-top: 4px">9 payments</p></div>
+<div><p class="eyebrow">Scheduled</p><p class="big" style="margin-top: 8px">£186K</p><p class="sm mute" style="margin-top: 4px">14 payments by 18 Dec</p></div>
+<div><p class="eyebrow">Paid · 30 days</p><p class="big" style="margin-top: 8px">£341K</p><p class="sm mute" style="margin-top: 4px">231 payments</p></div>
+<div><p class="eyebrow">Released by policy</p><p class="big" style="margin-top: 8px">88%</p><p class="sm mute" style="margin-top: 4px">203 of 231, no person needed</p></div>
+</section>
+<section style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start">
+<div class="box" style="grid-column: span 8">
+<div class="hd"><div><h2>Waiting for you</h2><p class="sm mute">7 selected · <span class="num">£42,200</span></p></div><div class="row"><button class="b b-text b-sm">Decline</button><button class="b b-main b-sm">Approve 7 payments</button></div></div>
+<div class="scroll"><table class="tb">
+<thead><tr><th style="width: 44px; padding-right: 0"><input type="checkbox" aria-label="Select all"></th><th>Supplier</th><th>Category</th><th>Due</th><th class="r">Amount</th><th class="r"></th></tr></thead>
+<tbody>
+<tr><td style="width: 44px; padding-right: 0"><input type="checkbox" aria-label="Select Tallis Leasing" checked></td><td><b>Tallis Leasing</b><br><span class="xs mute">Rent, matches lease schedule</span></td><td class="mute">Facilities</td><td class="mute">7 Dec</td><td class="r num">£12,500</td><td class="r"><button class="b b-text b-sm" aria-label="Open Tallis Leasing">Details</button></td></tr>
+<tr><td style="width: 44px; padding-right: 0"><input type="checkbox" aria-label="Select Oakline Timber" checked></td><td><b>Oakline Timber</b><br><span class="xs mute">Matches PO-3318, price +4%</span></td><td class="mute">Raw materials</td><td class="mute">7 Dec</td><td class="r num">£9,840</td><td class="r"><button class="b b-text b-sm" aria-label="Open Oakline Timber">Details</button></td></tr>
+<tr><td style="width: 44px; padding-right: 0"><input type="checkbox" aria-label="Select Brightwire Freight" checked></td><td><b>Brightwire Freight</b><br><span class="xs mute">3 deliveries, all signed for</span></td><td class="mute">Freight</td><td class="mute">8 Dec</td><td class="r num">£6,120</td><td class="r"><button class="b b-text b-sm" aria-label="Open Brightwire Freight">Details</button></td></tr>
+<tr><td style="width: 44px; padding-right: 0"><input type="checkbox" aria-label="Select Mossgrove Textiles" ></td><td><b>Mossgrove Textiles</b><span class="tag t-neg" style="margin-left: 8px">Held</span><br><span class="xs mute">Held by Vera, bank details changed</span></td><td class="mute">Fabrics</td><td class="mute">8 Dec</td><td class="r num">£21,400</td><td class="r"><button class="b b-text b-sm" aria-label="Open Mossgrove Textiles">Details</button></td></tr>
+<tr><td style="width: 44px; padding-right: 0"><input type="checkbox" aria-label="Select Quaystone Insurance" checked></td><td><b>Quaystone Insurance</b><br><span class="xs mute">Annual renewal, +6% on last year</span></td><td class="mute">Insurance</td><td class="mute">9 Dec</td><td class="r num">£4,860</td><td class="r"><button class="b b-text b-sm" aria-label="Open Quaystone Insurance">Details</button></td></tr>
+<tr><td style="width: 44px; padding-right: 0"><input type="checkbox" aria-label="Select Pennant Payroll" checked></td><td><b>Pennant Payroll</b><br><span class="xs mute">Monthly service, unchanged</span></td><td class="mute">Payroll services</td><td class="mute">9 Dec</td><td class="r num">£2,980</td><td class="r"><button class="b b-text b-sm" aria-label="Open Pennant Payroll">Details</button></td></tr>
+<tr><td style="width: 44px; padding-right: 0"><input type="checkbox" aria-label="Select Ferro Hardware" checked></td><td><b>Ferro Hardware</b><br><span class="xs mute">Matches PO-3322</span></td><td class="mute">Raw materials</td><td class="mute">10 Dec</td><td class="r num">£3,140</td><td class="r"><button class="b b-text b-sm" aria-label="Open Ferro Hardware">Details</button></td></tr>
+<tr><td style="width: 44px; padding-right: 0"><input type="checkbox" aria-label="Select Cloudhaven" checked></td><td><b>Cloudhaven</b><br><span class="xs mute">Usage up 11%, within contract</span></td><td class="mute">Software</td><td class="mute">10 Dec</td><td class="r num">£2,760</td><td class="r"><button class="b b-text b-sm" aria-label="Open Cloudhaven">Details</button></td></tr>
+<tr><td style="width: 44px; padding-right: 0"><input type="checkbox" aria-label="Select Kestle Signage" ></td><td><b>Kestle Signage</b><span class="tag t-warn" style="margin-left: 8px">New</span><br><span class="xs mute">New supplier, first invoice</span></td><td class="mute">Marketing</td><td class="mute">11 Dec</td><td class="r num">£1,560</td><td class="r"><button class="b b-text b-sm" aria-label="Open Kestle Signage">Details</button></td></tr></tbody></table></div>
+</div>
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 24px">
+<div class="box">
+<div class="hd"><div class="row"><span class="glyph" style="width: 28px; height: 28px; font-size: 12px; border-radius: 7px">O</span><div><h3>Otto</h3><p class="xs row" style="gap: 6px; color: var(--accent-text); font-weight: 600"><span class="live"></span>Active</p></div></div><button class="b b-line b-sm">Open agent</button></div>
+<div style="padding: 16px 20px"><p class="sm">Nine payments are over the £2,500 auto-release limit or need a second look. I pre-selected the seven that match a purchase order, a contract or last month’s amount. I left the Mossgrove payment for Vera’s check and the new Kestle Signage supplier for you.</p></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line)">
+<div style="padding: 12px 20px"><p class="xs mute">Released today</p><p class="num" style="font-weight: 500">6</p></div><div style="padding: 12px 20px; border-left: 1px solid var(--line)"><p class="xs mute">On hold</p><p class="num" style="font-weight: 500">1</p></div><div style="padding: 12px 20px; border-left: 1px solid var(--line)"><p class="xs mute">Next run</p><p class="sm" style="font-weight: 500">Mon 7 Dec</p></div>
+</div>
+</div>
+<div class="box">
+<div class="hd"><h3>Payment runs</h3></div>
+<div style="padding: 0 20px">
+<div style="display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line)"><span class="num xs mute">7 Dec</span><div><p class="sm" style="font-weight: 500">11 payments</p><p class="xs warn">2 still need approval</p></div><span class="num sm">£38,240</span></div>
+<div style="display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line)"><span class="num xs mute">9 Dec</span><div><p class="sm" style="font-weight: 500">4 payments</p><p class="xs warn">2 still need approval</p></div><span class="num sm">£14,610</span></div>
+<div style="display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line)"><span class="num xs mute">11 Dec</span><div><p class="sm" style="font-weight: 500">6 payments</p><p class="xs warn">3 still need approval</p></div><span class="num sm">£19,880</span></div>
+<div style="display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; padding: 12px 0"><span class="num xs mute">18 Dec</span><div><p class="sm" style="font-weight: 500">3 payments</p><p class="xs mute">All approved</p></div><span class="num sm">£113,300</span></div>
+</div>
+</div>
+</div>
+</section>
+<section class="box">
+<div class="hd" style="border-bottom: 0; padding-bottom: 0"><h2>All payments</h2><div class="row"><label class="row sm" style="gap: 6px; height: 34px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--ink-3); width: 240px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input aria-label="Search payments" placeholder="Search supplier or number" style="border: 0; outline: 0; background: transparent; font: 13.5px Geist, sans-serif; color: var(--ink); width: 100%"></label><select class="in" aria-label="Method" style="width: 150px; height: 34px"><option>All methods</option></select></div></div>
+<div style="padding: 0 20px"><div class="uline"><span class="on">All<span class="c">27</span></span><span>Waiting<span class="c">9</span></span><span>Scheduled<span class="c">14</span></span><span>Paid<span class="c">3</span></span><span>On hold<span class="c">1</span></span></div></div>
+<div class="scroll"><table class="tb">
+<thead><tr><th>Payment</th><th>Category</th><th>Method</th><th>Due</th><th>Status</th><th>Otto’s check</th><th class="r">Amount</th></tr></thead>
+<tbody>
+<tr><td><b>Tallis Leasing</b> <span class="xs mute num">PAY-6124</span></td><td class="mute">Facilities</td><td class="mute">Faster Payment</td><td class="mute">7 Dec</td><td><span class="tag t-violet">Waiting</span></td><td class="sm">Matches lease schedule</td><td class="r num">£12,500</td></tr>
+<tr><td><b>Mossgrove Textiles</b> <span class="xs mute num">PAY-6118</span></td><td class="mute">Fabrics</td><td class="mute">Faster Payment</td><td class="mute">8 Dec</td><td><span class="tag t-neg">On hold</span></td><td class="sm">Bank details changed 2 days ago</td><td class="r num">£21,400</td></tr>
+<tr><td><b>Pennant Payroll</b> <span class="xs mute num">PAY-6112</span></td><td class="mute">Payroll services</td><td class="mute">Direct Debit</td><td class="mute">9 Dec</td><td><span class="tag t-blue">Scheduled</span></td><td class="sm">Recurring, unchanged</td><td class="r num">£2,980</td></tr>
+<tr><td><b>Oakline Timber</b> <span class="xs mute num">PAY-6105</span></td><td class="mute">Raw materials</td><td class="mute">Faster Payment</td><td class="mute">4 Dec</td><td><span class="tag t-pos">Paid</span></td><td class="sm">Matched PO-3310</td><td class="r num">£14,860</td></tr>
+</tbody></table></div>
+</section>
+</main>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1360}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

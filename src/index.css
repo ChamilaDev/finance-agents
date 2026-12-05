@@ -1,0 +1,202 @@
+/* Tessera theme for Tailwind v4 + shadcn/ui. Copy to src/index.css.
+   Warm paper + ink, emerald for money in, lime for agents. Hairlines, no shadows, tight corners.
+   Light is default; .dark on <html> switches every token. The sidebar is dark in both themes. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";   /* data-open / data-checked / … variants used by the shadcn components */
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;            /* 10px panels */
+
+  --bg: #f6f5f1;                 /* warm paper page background */
+  --surface: #ffffff;            /* panels */
+  --sunken: #efeee8;             /* inner boxes, hover rows, table zebra */
+  --line: #e3e1d9;               /* hairlines */
+  --line-strong: #cfccc1;        /* input + outline-button borders */
+  --ink: #16181b;                /* text */
+  --ink-2: #5f636a;              /* secondary text */
+  --ink-3: #6b6f76;              /* eyebrows, table headers */
+
+  --emerald: #0b6e5a;             /* emerald: live dots, positive bars, switches */
+  --emerald-soft: #e3f2ec;
+  --emerald-text: #0a6352;        /* links */
+  --lime: #d6f45e;               /* agent colour */
+  --lime-ink: #1d2405;           /* text on lime */
+
+  --btn: #16181b;                /* primary button = ink */
+  --btn-text: #ffffff;
+  --btn-hover: #2b2e33;
+
+  --pos: #0a6352;  --neg: #b42318;  --warn: #9a5b00;  --violet: #5b3fc4;  --blue: #1f5fc4;
+
+  /* status tags: text/border colour + faint tint */
+  --s-pos: #0a6352;    --s-pos-bg: #eaf5f0;
+  --s-neg: #b42318;    --s-neg-bg: #fdeeec;
+  --s-warn: #8f5400;   --s-warn-bg: #fdf3e2;
+  --s-violet: #5b3fc4; --s-violet-bg: #f0edfb;
+  --s-blue: #1f5fc4;   --s-blue-bg: #eaf1fc;
+  --s-mute: #5f636a;   --s-mute-bg: #f1f0eb;
+
+  /* charts */
+  --bar-in: #0b6e5a;  --bar-out: #c9c6bb;  --bar-forecast: #9fd9c7;
+  --chart-1: #0b6e5a; --chart-2: #16181b; --chart-3: #9a5b00; --chart-4: #5b3fc4; --chart-5: #b42318;
+
+  --scrim: rgb(22 24 27 / 0.38);
+
+  /* sidebar: always dark */
+  --sidebar: #16181b;
+  --sidebar-raised: #1f2226;
+  --sidebar-line: #2c3036;
+  --sidebar-foreground: #c3c7cd;
+  --sidebar-strong: #eceef0;
+  --sidebar-muted: #8b919a;
+  --sidebar-accent: rgb(214 244 94 / 0.12);
+  --sidebar-accent-foreground: #d6f45e;
+
+  /* shadcn role mapping */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--btn);
+  --primary-foreground: var(--btn-text);
+  --secondary: var(--sunken);
+  --secondary-foreground: var(--ink);
+  --muted: var(--sunken);
+  --muted-foreground: var(--ink-2);
+  --accent: var(--sunken);            /* shadcn hover surface */
+  --accent-foreground: var(--ink);
+  --destructive: var(--neg);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--emerald);
+}
+
+.dark {
+  --bg: #0c0e11;
+  --surface: #14171b;
+  --sunken: #101215;
+  --line: #24282e;
+  --line-strong: #343941;
+  --ink: #eceef0;
+  --ink-2: #a0a6ae;
+  --ink-3: #8b919a;
+
+  --emerald: #3dd9a9;
+  --emerald-soft: #11342b;
+  --emerald-text: #5ee3b9;
+
+  --btn: #d6f45e;               /* primary button turns lime in dark */
+  --btn-text: #1d2405;
+  --btn-hover: #c4e64a;
+
+  --pos: #5ee3b9;  --neg: #ff8b7d;  --warn: #f5b955;  --violet: #b4a2ff;  --blue: #86b2ff;
+
+  --s-pos: #5ee3b9;    --s-pos-bg: rgb(61 217 169 / 0.08);
+  --s-neg: #ff8b7d;    --s-neg-bg: rgb(255 139 125 / 0.08);
+  --s-warn: #f5b955;   --s-warn-bg: rgb(245 185 85 / 0.08);
+  --s-violet: #b4a2ff; --s-violet-bg: rgb(180 162 255 / 0.09);
+  --s-blue: #86b2ff;   --s-blue-bg: rgb(134 178 255 / 0.08);
+  --s-mute: #a0a6ae;   --s-mute-bg: rgb(160 166 174 / 0.08);
+
+  --bar-in: #3dd9a9;  --bar-out: #3a3f47;  --bar-forecast: #1f5c4c;
+  --chart-1: #3dd9a9; --chart-2: #eceef0; --chart-3: #f5b955; --chart-4: #b4a2ff; --chart-5: #ff8b7d;
+
+  --scrim: rgb(0 0 0 / 0.6);
+
+  --sidebar: #08090b;
+  --sidebar-raised: #14171b;
+  --sidebar-line: #24282e;
+}
+
+@theme inline {
+  --font-sans: "Geist", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --radius-xs: 0.3125rem;  /* 5px  status tags */
+  --radius-sm: 0.375rem;   /* 6px  buttons, inputs, nav items */
+  --radius-md: 0.5rem;     /* 8px  inner boxes, tiles */
+  --radius-lg: 0.625rem;   /* 10px panels */
+  --radius-xl: 0.75rem;    /* 12px drawer header glyph, large tiles */
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-emerald: var(--emerald);
+  --color-emerald-soft: var(--emerald-soft);
+  --color-emerald-text: var(--emerald-text);
+  --color-lime: var(--lime);
+  --color-lime-ink: var(--lime-ink);
+  --color-btn: var(--btn);
+  --color-btn-text: var(--btn-text);
+  --color-btn-hover: var(--btn-hover);
+  --color-pos: var(--pos);
+  --color-neg: var(--neg);
+  --color-warn: var(--warn);
+  --color-violet: var(--violet);
+  --color-blue: var(--blue);
+  --color-s-pos: var(--s-pos);       --color-s-pos-bg: var(--s-pos-bg);
+  --color-s-neg: var(--s-neg);       --color-s-neg-bg: var(--s-neg-bg);
+  --color-s-warn: var(--s-warn);     --color-s-warn-bg: var(--s-warn-bg);
+  --color-s-violet: var(--s-violet); --color-s-violet-bg: var(--s-violet-bg);
+  --color-s-blue: var(--s-blue);     --color-s-blue-bg: var(--s-blue-bg);
+  --color-s-mute: var(--s-mute);     --color-s-mute-bg: var(--s-mute-bg);
+  --color-bar-in: var(--bar-in);
+  --color-bar-out: var(--bar-out);
+  --color-bar-forecast: var(--bar-forecast);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-raised: var(--sidebar-raised);
+  --color-sidebar-line: var(--sidebar-line);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-strong: var(--sidebar-strong);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+
+  /* shadcn names */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * { @apply border-line outline-ring/40; }
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-bg text-ink font-sans text-sm; font-feature-settings: "ss01"; }
+  h1, h2, h3 { @apply font-semibold tracking-[-0.02em] text-ink; }
+  h1 { @apply text-[30px] leading-[38px]; }
+  h2 { @apply text-lg leading-[26px]; }
+  h3 { @apply text-[15px] leading-[22px]; }
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .eyebrow { @apply text-[11px] leading-4 font-semibold uppercase tracking-[0.08em] text-ink-3; }
+}
