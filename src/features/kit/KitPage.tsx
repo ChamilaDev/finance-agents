@@ -23,6 +23,7 @@ import {
   type AgentGlyphSize,
   type MeterTone,
 } from "@/components/common"
+import { PageContainer } from "@/components/layout/PageContainer"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
@@ -110,7 +111,7 @@ export default function KitPage() {
   const [checked, setChecked] = useState(true)
 
   return (
-    <main className="mx-auto flex max-w-[1360px] flex-col gap-6 px-6 pt-8 pb-14 md:px-10">
+    <PageContainer>
       <PageHeader
         eyebrow="Design system · Tessera"
         title="Component kit"
@@ -397,6 +398,6 @@ export default function KitPage() {
           Showing <span className="text-ink">{invoiceTab}</span>: <Num>{invoiceTabs[invoiceTab]}</Num> invoices.
         </p>
       </Panel>
-    </main>
+    </PageContainer>
   )
 }
